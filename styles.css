@@ -2790,6 +2790,7 @@ body.in-room[data-tab="oracles"] #screen { background-color: var(--room-pum); }
   --c-rule: #d8cdb1; --c-rule-2: #bfb193;
   --c-accent-text: #a8452a; --c-accent-soft: #f6dccf;
   --c-sum: #26625e; --c-gum: #745614; --c-sum-soft: #d9e8e4; --c-gum-soft: #efe2c1;
+  --c-warn: #84490d;
   /* deck backs */
   --back-pum: #7a2a1a; --back-sum: #1e4e4a; --back-ink: #f6ead0;
 }
@@ -2800,7 +2801,7 @@ body.in-room[data-tab="oracles"] #screen { background-color: var(--room-pum); }
     --c-ink: #ece5d6; --c-ink-2: #c3bba9; --c-ink-3: #a59f90;
     --c-rule: #3b4150; --c-rule-2: #4f5668;
     --c-accent-text: #f4875f; --c-accent-soft: #3d2820;
-    --c-sum: #6cc3b9; --c-gum: #d8b35f; --c-sum-soft: #183230; --c-gum-soft: #352a10;
+    --c-sum: #6cc3b9; --c-gum: #d8b35f; --c-sum-soft: #183230; --c-gum-soft: #352a10; --c-warn: #e0a55e;
   }
 }
 :root[data-theme="dark"] {
@@ -2809,7 +2810,7 @@ body.in-room[data-tab="oracles"] #screen { background-color: var(--room-pum); }
   --c-ink: #ece5d6; --c-ink-2: #c3bba9; --c-ink-3: #a59f90;
   --c-rule: #3b4150; --c-rule-2: #4f5668;
   --c-accent-text: #f4875f; --c-accent-soft: #3d2820;
-  --c-sum: #6cc3b9; --c-gum: #d8b35f; --c-sum-soft: #183230; --c-gum-soft: #352a10;
+  --c-sum: #6cc3b9; --c-gum: #d8b35f; --c-sum-soft: #183230; --c-gum-soft: #352a10; --c-warn: #e0a55e;
 }
 :root[data-theme="candle"] {
   --felt: #173a28; --felt-deep: #0d2418; --felt-hi: #22503a;
@@ -2818,6 +2819,7 @@ body.in-room[data-tab="oracles"] #screen { background-color: var(--room-pum); }
   --c-rule: #4a3922; --c-rule-2: #64502f;
   --c-accent-text: #e8b456; --c-accent-soft: #3a2a12;
   --c-sum: #93c9b3; --c-gum: #e8c46b; --c-sum-soft: #1e2a20; --c-gum-soft: #3a2a12;
+  --c-warn: #e8a35b;
 }
 
 /* the felt: page-level tokens */
@@ -3063,3 +3065,12 @@ details.help-drawer.as-sheet .ex-foot > .btn.ghost:not(.primary):not(.danger) { 
 /* In the track sheet the board keeps its felt: its ink is the felt's cream, so on the dialog's
    cream it all but vanished in the light theme (F-113). */
 .modal.track-sheet-modal .track-card { background: radial-gradient(ellipse at 50% 30%, var(--felt-hi), var(--felt) 70%) !important; padding: .8rem !important; border-radius: 12px; }
+/* The beat card's event line is read on a card's sunk ground: the card's own warning ink keeps it AA (it read 3.45:1). */
+.strip .strip-k { color: var(--c-warn, var(--warn)); }
+/* A node line inside the beat card sits on the card's sunk ground: its cite takes the card's second ink, not the third (4.39:1 → AA). */
+.strip .cite, .strip .muted { color: var(--c-ink-2); }
+/* The ledger beside the Table lies on the felt, not on a card: its book inks are the felt's (the
+   PUM ink read 1.85:1 on the green — F-113). */
+.table-ledger .tl-kind { color: var(--felt-accent); }
+.table-ledger li[data-kind="scene"] .tl-kind, .table-ledger li[data-kind="sum"] .tl-kind { color: #9fdcd3; }
+.table-ledger li[data-kind="gum"] .tl-kind { color: var(--brass); }

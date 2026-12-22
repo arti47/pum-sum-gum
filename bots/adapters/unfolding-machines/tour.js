@@ -15,7 +15,7 @@ const diceLine = (r) => {
   if (r.kind === "yesno") parts.push(...(r.options || []).map((o) => `d10 = ${o.roll} → “${o.answer}”`));
   if (r.kind === "granular") parts.push(`d100 = ${r.roll} → “${r.answer}”`);
   if (r.kind === "oracle") { parts.push(`d10 = ${r.roll} → “${r.answer}”`); if (r.enrichment) parts.push(`d100 = ${r.enrichment.roll} → “${r.enrichment.word}”`); }
-  if (r.kind === "sum") parts.push(`${r.rolls.map((v) => `d${(r.table && r.table.die) || ""}${v}`).join(", ")} → kept ${r.kept} → “${r.answer}”`);
+  if (r.kind === "sum") { const d = (r.dice && r.dice[0] && r.dice[0].label) || "d20"; parts.push(r.rolls.length > 1 ? `${d} ${r.rolls.join(" and ")} → kept ${r.kept} → “${r.answer}”` : `${d} = ${r.kept} → “${r.answer}”`); }
   if (r.kind === "beat") { parts.push(`d10 = ${r.roll} → “${r.text}”`); if (r.event) parts.push(`${r.event.letter} d10 = ${r.event.roll} → “${r.event.text}”`); if (r.node && r.node.rolls && r.node.rolls.length) parts.push(`node d${r.node.die} = ${r.node.rolls.join(", ")} → ${r.node.text ? "“" + r.node.text + "”" : "an empty slot"}`); }
   if (r.kind === "gum") parts.push(`d${r.dice && r.dice[0] ? r.dice[0].size : ""} = ${r.roll} → “${r.answer}”`);
   if (r.kind === "gum-set") parts.push(...(r.parts || []).map((p) => `${p.tableId} ${p.roll} → “${p.answer}”`));

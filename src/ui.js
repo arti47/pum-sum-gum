@@ -268,8 +268,11 @@ export function actionBar({
   // The context line beside the button is visual only. A one-word primary
   // ("Ask") needs that context inside its own accessible name, or the button
   // says nothing at all to anyone who cannot see the two together.
+  // The docked button is always under the finger that pressed the last one, so the
+  // second tap of a double tap would press the next screen's move unseen (F-114).
+  // The browser counts that tap as click 2; the docked move ignores it.
   add(bar, el("button", {
-    class: "btn primary", onclick: onClick, disabled: disabled || undefined, "data-bot": "next-move",
+    class: "btn primary", onclick: (e) => { if (e && e.detail > 1) return; onClick(e); }, disabled: disabled || undefined, "data-bot": "next-move",
     "aria-label": ariaLabel || (context && label.length < 8 ? `${label} — ${context}` : null),
   }, label));
   mount.append(bar);

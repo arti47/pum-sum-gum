@@ -88,6 +88,21 @@ change that file in the same commit. Any change to a shipped file bumps `CACHE_V
 `docs/rules/` holds the distilled per-subsystem reference the audit reads against the engine;
 `docs/AUDIT.md` records numbered findings pass by pass.
 
+## The play bots
+
+[play-bots](https://github.com/arti47/play-bots) 1.7.0 plays the app in a real browser. The
+adapter is `bots/adapters/unfolding-machines/`; nothing in it changes a rule.
+
+| Command | What it does |
+|---|---|
+| `npm run bots` | Plays sessions and checks every roll against the books (`referee.js`) |
+| `npm run bots:quick` | One short session, the fast smoke |
+| `npm run bots:rules` | 14 printed rolls pinned to their pages, fairness of the dice, every SUM and PUM table re-read from the data files, and planted changes it must catch |
+| `npm run bots:ui` | 25 screens, light and dark, phone and desktop, plus small, landscape, tablet and 200% text, against approved pictures in `bots/approved/ui/` |
+| `npm run bots:ux` / `bots:ux:all` | Strangers (4 or 23 personas) try eight plain tasks; findings for jargon, dead ends, contrast, reach |
+| `npm run bots:explore`, `bots:health`, `bots:trends` | Random play for crashes; the health score and its saved baseline; trends across runs |
+| `npx play-bots run --modes tour` | The full playthrough: one game, four storylines, every function and rule at least once, written to `bots/reports/walkthrough/` |
+
 ## Documentation
 
 **[docs/TUTORIAL.md](docs/TUTORIAL.md)** is the complete guide — every function of the app,

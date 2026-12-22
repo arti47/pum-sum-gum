@@ -872,10 +872,15 @@ function beatCard(scope) {
   BEAT_STEPS.forEach((t, i) => add(steps, el("li", { text: t, class: i === 2 ? "judge" : null })));
   add(extra, steps);
   const answer = el("div", { class: "btn-row beat-answer" });
+  // The judgement lands under the finger that called the beat, so a double tap
+  // on the Beat sheet's call would cross a box on a beat nobody had read (F-114,
+  // found by the play bots' impatient tapper). The browser counts that second
+  // tap as click 2; a judgement is never a double tap, so it is ignored.
+  const tooSoon = (e) => !!(e && e.detail > 1);
   if (hasTrack(scope) && !isEnded(scope)) {
     add(answer, el("button", {
       class: "btn primary",
-      onclick: () => store.transact("Confirm beat", () => {
+      onclick: (e) => !tooSoon(e) && store.transact("Confirm beat", () => {
         const out = store.confirmBeat({ label: b.text });
         openBeat = null;
         store.markBeat({ key: b.key, text: b.text, open: false });
@@ -885,7 +890,7 @@ function beatCard(scope) {
   }
   add(answer, el("button", {
     class: "btn",
-    onclick: () => store.transact("Beat played, track unchanged", () => {
+    onclick: (e) => !tooSoon(e) && store.transact("Beat played, track unchanged", () => {
       openBeat = null;
       store.markBeat({ key: b.key, text: b.text, open: false });
       store.addJournal({
@@ -1231,7 +1236,7 @@ function nodeCard(scope, cat, slots) {
     ),
     el("button", {
       class: "btn small",
-      "aria-label": `Roll 1d${dieSize} on ${categoryName(scope, cat.id)}`,
+      "aria-label": `Roll this list — 1d${dieSize} on ${categoryName(scope, cat.id)}`,
       onclick: () => invokeListDeliberately(scope, cat),
     }, "Roll this list")
   ));
