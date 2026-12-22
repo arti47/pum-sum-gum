@@ -34,8 +34,12 @@ function scrollToBeat() {
   // a beat is called, so go there and open it.
   // Inside an open scene the beat is called and judged on the scene itself.
   const scope = store.currentScope();
-  const inScene = document.body.dataset.tab === "scene" && scope && scope.openScene;
-  if (document.body.dataset.tab !== "play" && !inScene) go("play", "track");
+  // From any other room while a scene is open (Ask, say), the scene is where the
+  // beat goes: the second stranger run called it from Ask and landed on the Table.
+  const sceneOpen = !!(scope && scope.openScene);
+  const tab = document.body.dataset.tab;
+  if (sceneOpen && tab !== "scene" && tab !== "play") go("scene", "arc");
+  else if (tab !== "play" && !sceneOpen) go("play", "track");
   if (!document.getElementById("beat-controls")) openBeatSheet();
 }
 // The same defect as scrollToBeat, in the place coachStrip() created: the strip

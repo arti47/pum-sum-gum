@@ -2302,3 +2302,26 @@ read from the journal — and *Read it all*.
 
 Also: the UX quiz's answer key read `data-total`/`data-crossed` where the tags are
 `data-bot-total`/`data-bot-crossed`, and marked a right answer wrong. Fixed in the adapter.
+
+## Stranger playtest 2 (2026-12-22) — the same run, after F-115–F-122
+
+All five stages reached; 34 steps, 7 surprises (was 8), 0 stuck, quiz 1/1 (was 0/1, a key bug).
+Confirmed in play: the note on the card, the scene page's opening question, the closure sheet's
+wording, *Write it down* opening the box, the saved entry in view.
+
+**F-123 · A beat called from Ask still left for the Table.** F-116 kept the beat in the scene only
+when called from the scene page; from the Ask room's coach strip it went to the Table. `scrollToBeat`
+now goes to the scene whenever one is open. Walked: Ask → *Call this scene's beat* → the Beat sheet
+over the scene → the card in the scene card.
+
+**Not an app defect:** the stranger saw no *Last time* after `interrupt week`. play-bots 1.7.0's
+`interrupt week` installs a clock, fast-forwards it and then reloads, and the reload restarts the
+installed clock at its install time, so no time passes. With the clock installed a week ahead
+before load, the recap shows. Reported against the tool, not fixed in the app.
+
+**New, reported to the owner and not yet changed:** the plot scope name is not suggested and the
+reason for a grey Next was out of view; *Undo the suggestion* shows on steps 3–5; *GMe* (SUM's word)
+opens the GM entry, which says solo has no GM; the Rule of Bias has no plain advice; the journal's
+scene heading sits mid-list with newest on top; a beat entry keeps "Node slot empty" after a
+character is made up; the scene card lists only the opener; the cast notes box is headed *What GUM
+says about them*; the orange book dots are never explained.

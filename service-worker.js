@@ -1,6 +1,6 @@
 // Network-first for everything, with the versioned cache as the offline fallback, so a
 // deploy reaches an open or installed app on its next load. Bump CACHE_VERSION on ANY shipped-file change.
-const CACHE_VERSION = "um-v69";
+const CACHE_VERSION = "um-v70";
 
 const APP_SHELL = [
   "./",
