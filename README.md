@@ -103,6 +103,13 @@ adapter is `bots/adapters/unfolding-machines/`; nothing in it changes a rule.
 | `npm run bots:explore`, `bots:health`, `bots:trends` | Random play for crashes; the health score and its saved baseline; trends across runs |
 | `npx play-bots run --modes tour` | The full playthrough: one game, four storylines, every function and rule at least once, written to `bots/reports/walkthrough/` |
 
+### A stranger playtest
+
+`/stranger-playtest` (in Claude Code) has an AI first-timer play the app from the screen alone —
+start a game, play a scene, survive a reload, finish, come back a week later — and report every
+hesitation, with a step-by-step page of screenshots. To use it in another game project, paste
+[`docs/stranger-playtest-prompt.md`](docs/stranger-playtest-prompt.md) into a session there.
+
 ## Documentation
 
 **[docs/TUTORIAL.md](docs/TUTORIAL.md)** is the complete guide — every function of the app,

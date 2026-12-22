@@ -46,6 +46,37 @@ module.exports = {
         await u.expect("It mattered", "The beat card offers its judgement");
         await u.tap("It mattered — cross a box");
       } },
+    // From the stranger playtest (2026-12-22, .claude/skills/stranger-playtest): each finding
+    // replayed by visible label, so a fix is proved and stays fixed. These fail until fixed.
+    { id: "note-shows-on-answer", goal: "Ask a question, note how you read the answer, and see the note kept", budget: { taps: 5, seconds: 30 },
+      async run(u) {
+        await withGame(u);
+        await u.tap("Ask — PUM · a question");
+        await u.type("What do you want to know?", "Is the gate guarded?");
+        await u.tap("Ask", { result: true });
+        await u.tap("Note it");
+        await u.type("How did you read it?", "The guard is asleep at his post");
+        await u.tap("Save");
+        await u.expect("The guard is asleep at his post", "The note shows on the answer it was written for");
+      } },
+    { id: "note-shows-on-beat", goal: "Call a beat, note what happened, and see the note kept", budget: { taps: 5, seconds: 30 },
+      async run(u) {
+        await withGame(u);
+        await u.tap("Beat — PUM · the plot");
+        await u.tap("Random prompt", { result: true });
+        await u.tap("Add a note");
+        await u.type("What happened?", "The bridge gives way under the cart");
+        await u.tap("Save");
+        await u.expect("The bridge gives way under the cart", "The note shows on the beat it was written for");
+      } },
+    { id: "beat-stays-in-scene", goal: "Inside a scene, call the scene's beat without leaving the scene", budget: { taps: 4, seconds: 25 },
+      async run(u) {
+        await withGame(u);
+        await u.tap("Scene — SUM · this scene");
+        await u.tap("Call a plot beat");
+        const inScene = await u.eval(() => document.body.dataset.tab === "scene" || /scene/i.test(document.querySelector(".modal")?.textContent || ""));
+        if (!inScene) await u.expect("__still in the scene__", "Calling the scene's beat keeps you in the scene");
+      } },
     { id: "roll-sum-table", goal: "Roll a SUM table for the place you are exploring", budget: { taps: 4, seconds: 25 },
       async run(u) {
         await withGame(u);
@@ -125,6 +156,6 @@ module.exports = {
   ],
 
   quiz: [
-    { q: "How many boxes are left on the plot track?", answer: "() => { const t = document.querySelector('[data-bot=track]'); return t ? (t.dataset.total - t.dataset.crossed) + ' boxes' : 'no track'; }" },
+    { q: "How many boxes are left on the plot track?", answer: "() => { const t = document.querySelector('[data-bot=track]'); if (t) return (t.dataset.botTotal - t.dataset.botCrossed) + ' boxes'; try { const st = JSON.parse(localStorage.getItem('umState')); const g = st.games.find((x) => x.id === st.activeGameId); const sc = g.scopes.find((x) => x.id === g.activeScopeId); const h = document.querySelector('[data-bot=track], .ph-count'); return h ? h.textContent.trim() + ' crossed (left = total minus crossed)' : (sc.track.crossed + ' crossed'); } catch (_) { return 'no track'; } }" },
   ],
 };

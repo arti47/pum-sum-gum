@@ -248,5 +248,59 @@
    "late-in-reading-order": 1,
    "far-by-keyboard": 7
   }
+ },
+ {
+  "at": "2026-12-22T07:30:05.540Z",
+  "ease": 100,
+  "fails": 3,
+  "warns": 52,
+  "ease:newbie": 100,
+  "taps:prepare-a-game": 6,
+  "taps:ask-yes-no": 2,
+  "taps:call-a-beat": 3,
+  "taps:note-shows-on-answer": 4,
+  "taps:note-shows-on-beat": 4,
+  "taps:roll-sum-table": 3,
+  "taps:close-the-scene": 2,
+  "taps:read-the-journal": 1,
+  "taps:write-a-node": 4,
+  "taps:find-a-rule": 2,
+  "byPersona": {
+   "newbie": 100
+  },
+  "kinds": {
+   "a11y": 43,
+   "no-feedback": 2,
+   "stall": 1,
+   "surprise": 8,
+   "confusion": 1
+  }
+ },
+ {
+  "at": "2026-12-22T07:32:27.016Z",
+  "ease": 100,
+  "fails": 3,
+  "warns": 53,
+  "ease:newbie": 100,
+  "taps:prepare-a-game": 6,
+  "taps:ask-yes-no": 2,
+  "taps:call-a-beat": 3,
+  "taps:note-shows-on-answer": 4,
+  "taps:note-shows-on-beat": 4,
+  "taps:beat-stays-in-scene": 2,
+  "taps:roll-sum-table": 3,
+  "taps:close-the-scene": 2,
+  "taps:read-the-journal": 1,
+  "taps:write-a-node": 4,
+  "taps:find-a-rule": 2,
+  "byPersona": {
+   "newbie": 100
+  },
+  "kinds": {
+   "a11y": 44,
+   "no-feedback": 3,
+   "surprise": 8,
+   "confusion": 1
+  }
  }
 ]
