@@ -90,12 +90,16 @@ async function quickSession(ctx, p) {
   for (let k = 0; k < ctx.opts.beats; k++) {
     await ctx.act(p, "asks Yes or No", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Ask", { page: true, sel: "[data-bot=machine-ask]", aria: true }); await F.press(ctx, p, "Ask", { page: true, sel: "#action-bar button" }); });
     await F.referee(ctx, p);
-    await ctx.act(p, "calls a beat", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Beat", { page: true, sel: "[data-bot=machine-beat]", aria: true }); await F.press(ctx, p, ctx.rng() < 0.5 ? "Random prompt" : "Modified proposal"); });
+    await ctx.act(p, "calls a beat", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Beat", { page: true, sel: "[data-bot=machine-beat]", aria: true }); await F.press(ctx, p, ctx.rng.next() < 0.5 ? "Random prompt" : "Modified proposal"); });
     await F.referee(ctx, p);
-    await ctx.act(p, "judges the beat", async () => { await F.press(ctx, p, ctx.rng() < 0.6 ? "It mattered" : "It didn't matter", { page: true, soft: true }); await F.closeModals(ctx); });
+    await ctx.act(p, "judges the beat", async () => { await F.press(ctx, p, ctx.rng.next() < 0.6 ? "It mattered" : "It didn't matter", { page: true, soft: true }); await F.closeModals(ctx); });
   }
-  await ctx.act(p, "rolls a SUM table", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Scene", { page: true, sel: "[data-bot=machine-scene]", aria: true }); await F.goSection(ctx, p, "Roll a table"); await F.press(ctx, p, "Roll", { page: true, exact: true }); });
+  await ctx.act(p, "asks who is there", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Ask", { page: true, sel: "[data-bot=machine-ask]", aria: true }); await F.press(ctx, p, "Show everything", { page: true, soft: true }); await F.goSection(ctx, p, "Descriptive"); await F.press(ctx, p, ctx.rng.pick(["Someone", "Place", "Object", "Hazard"]), { page: true }); });
   await F.referee(ctx, p);
+  for (const bias of ["Favourable", "Trouble"]) {
+    await ctx.act(p, `rolls a SUM table, ${bias.toLowerCase()}`, async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Scene", { page: true, sel: "[data-bot=machine-scene]", aria: true }); await F.goSection(ctx, p, "Roll a table"); await F.press(ctx, p, bias, { page: true }); await F.press(ctx, p, "Roll", { page: true, exact: true }); });
+    await F.referee(ctx, p);
+  }
   await ctx.act(p, "closes the scene", async () => { await F.goSection(ctx, p, "This scene"); await F.press(ctx, p, "Roll a scene closure", { page: true, soft: true }); await F.closeModals(ctx); });
 }
 
