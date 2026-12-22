@@ -269,7 +269,7 @@ export function actionBar({
   // ("Ask") needs that context inside its own accessible name, or the button
   // says nothing at all to anyone who cannot see the two together.
   add(bar, el("button", {
-    class: "btn primary", onclick: onClick, disabled: disabled || undefined,
+    class: "btn primary", onclick: onClick, disabled: disabled || undefined, "data-bot": "next-move",
     "aria-label": ariaLabel || (context && label.length < 8 ? `${label} — ${context}` : null),
   }, label));
   mount.append(bar);
@@ -356,7 +356,7 @@ let lastCardSig = "";
 
 // `variant` gives the result its object: a seal pressed into an oracle answer,
 // an index card for a beat, a torn slip for a SUM roll. Only the frame changes.
-export function resultCard({ kind, answer, second, question = "", dice = [], strip = null, actions = [], extra = null, variant = null, onKeep = null }) {
+export function resultCard({ kind, answer, second, question = "", dice = [], strip = null, actions = [], extra = null, variant = null, onKeep = null, bot = null }) {
   // A card on the table can be kept in the hand: its first action, and the
   // upward swipe.
   if (onKeep) actions = [{ label: "Keep in hand", onClick: onKeep }, ...actions];
@@ -365,6 +365,12 @@ export function resultCard({ kind, answer, second, question = "", dice = [], str
   const fresh = sig !== lastCardSig && document.visibilityState === "visible";
   lastCardSig = sig;
   const card = el("div", { class: `result${fresh ? " fresh" : ""}`, role: "group", "aria-label": kind, "data-variant": variant });
+  // An invisible reading for the play bots (data-bot, never shown): the roll as
+  // the engine produced it, so a referee can check it against the books' tables.
+  if (bot) {
+    card.dataset.bot = "result";
+    card.setAttribute("data-bot-json", JSON.stringify(bot, (k, v) => (k === "table" ? undefined : v)));
+  }
   // Settled on a timer, so a card never stays mid-tumble (see router's page turn).
   if (fresh) setTimeout(() => card.classList.remove("fresh"), 800);
   if (fresh && dice.length && cueFn) cueFn(variant === "slip" ? "roll-sum" : "roll");

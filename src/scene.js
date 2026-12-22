@@ -88,7 +88,8 @@ function renderArc(host, scope) {
   // One card that is the scene: what opened it, what has interrupted it, and
   // the next roll it can take. Anchored so the coach's "Open a scene" can
   // scroll here rather than navigating to the screen its own strip is on.
-  const card = el("div", { class: "card scene-card" });
+  const card = el("div", { class: "card scene-card", "data-bot": "scene",
+    "data-bot-open": open ? "1" : "0", "data-bot-interventions": String(checks) });
   card.id = "scene-controls";
   if (open) {
     add(card, el("div", { class: "card-head" },
@@ -296,6 +297,7 @@ function renderLast() {
   const { result } = last;
   return resultCard({
     variant: "slip",
+    bot: result,
     onKeep: keepCard(last.entryId),
     kind: `${result.table.name} · d${result.table.die}${result.bias !== "none" ? " · bias " + result.bias : ""}`,
     answer: result.answer,

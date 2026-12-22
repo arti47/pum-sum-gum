@@ -204,7 +204,7 @@ function handFan(game) {
   const row = el("div", { class: "hand-cards", style: `--n:${held.length}` });
   held.slice().reverse().forEach((e, i) => {
     add(row, el("button", {
-      class: "hand-card", "data-kind": e.kind, style: `--i:${i}`,
+      class: "hand-card", "data-kind": e.kind, style: `--i:${i}`, "data-bot": "hand-card", "data-bot-id": e.id,
       "aria-label": `Kept card: ${e.title || e.detail}`,
       onclick: () => modal({
         title: e.title || e.kind, className: "card-read",
@@ -231,7 +231,7 @@ function tableTiles(scope) {
   const RULE = { ask: "yes-no", beat: "beat-kinds", scene: "scene-arc" };
   // Press and hold a machine to read its rule.
   const tile = (key, label, book, onclick, badge = false) => el("button", {
-    class: `tile tile-${key}`, onclick, "aria-label": `${label} — ${book}`, "data-rule": RULE[key],
+    class: `tile tile-${key}`, onclick, "aria-label": `${label} — ${book}`, "data-rule": RULE[key], "data-bot": `machine-${key}`,
   },
     el("span", { class: "tile-art", "aria-hidden": "true" }),
     el("span", { class: "tile-label", text: label }),
@@ -381,6 +381,9 @@ function trackCard(scope) {
   const resolved = isResolved(scope);
   const card = el("div", {
     class: `card track-card${resolved ? " sealed" : ""}${resolved && justCrossed === total - 1 ? " seal-fresh" : ""}`,
+    "data-bot": "track", "data-bot-crossed": String(done), "data-bot-total": String(total),
+    "data-bot-resolved": resolved ? "1" : "0", "data-bot-ended": isEnded(scope) ? "1" : "0",
+    "data-bot-sheet": scope.sheetId,
   });
   // Settled on a timer, so nothing stays mid-stamp (see router's page turn).
   if (justCrossed >= 0) {
@@ -427,6 +430,7 @@ function trackCard(scope) {
       const isNext = at === done;
       const mark = scope.track.marks[String(at)];
       add(boxes, el("button", {
+        "data-bot": "track-box", "data-bot-index": String(at), "data-bot-crossed": isDone ? "1" : "0", "data-bot-mark": mark || "",
         class: ["track-box", isDone ? "crossed" : "", isNext ? "next" : "", mark ? "marked" : "",
           at === justCrossed ? "just" : ""]
           .filter(Boolean).join(" "),
@@ -911,6 +915,7 @@ function beatCard(scope) {
 
   return resultCard({
     variant: "card",
+    bot: b,
     onKeep: keepCard(b.journalId),
     kind: isProposal ? "Modified proposal" : "Random prompt",
     answer: b.text,
@@ -1187,10 +1192,12 @@ export function renderNodes(host, scope) {
 }
 
 function nodeCard(scope, cat, slots) {
-  const card = el("div", { class: "card node-card", "data-cat": cat.custom ? "custom" : cat.id });
   const list = nodeList(scope, cat.id);
   const fill = nodeFill(scope, cat.id);
   const dieSize = nodeDie(scope, cat.id);
+  const card = el("div", { class: "card node-card", "data-cat": cat.custom ? "custom" : cat.id,
+    "data-bot": "node-list", "data-bot-cat": cat.id, "data-bot-die": String(dieSize),
+    "data-bot-fill": String(fill), "data-bot-slots": String(slots) });
   // The first four written entries, plus one empty slot to write in. The rest
   // are one tap away; the die still rolls across all of them, which the pill
   // already says, and "Roll this list" reaches the hidden ones too.
@@ -1265,6 +1272,7 @@ function nodeCard(scope, cat, slots) {
       // than standing beside two buttons of its own on every row.
       el("button", {
         class: `node-txt ${text ? "" : "blank"} btn ghost`.trim(),
+        "data-bot": "node-slot", "data-bot-cat": cat.id, "data-bot-slot": String(i),
         "aria-label": text ? `${text} — invoke or edit` : `Write a node in slot ${lo}-${hi}`,
         onclick: () => text ? nodeMenu(scope, cat, i, text) : editSlotDialog(scope, cat, i, text),
       }, text || "+ Write a node")

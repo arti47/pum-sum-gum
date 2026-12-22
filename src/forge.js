@@ -312,6 +312,7 @@ function renderLast() {
   }
 
   return resultCard({
+    bot: result,
     kind: `GUM · ${label}`,
     answer: parts.length === 1 ? parts[0].answer : `${parts.length} results — read them together`,
     second: parts.length === 1 ? parts[0].table.blurb : null,
@@ -724,6 +725,7 @@ function rollTable(t) {
 function tableResult() {
   const { table, roll, answer } = lastTable;
   return resultCard({
+    bot: { kind: "table", tableId: table.id, die: table.die, rows: table.rows.length, roll, answer },
     kind: `My tables · ${table.name}`,
     answer,
     dice: [{ label: `d${table.die}`, value: roll, kept: true }],

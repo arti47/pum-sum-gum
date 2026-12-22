@@ -1,91 +1,118 @@
-/* unfolding-machines adapter for play-bots — everything about this game and this app.
-   Starter version (from `play-bots init`): it already plays — a "wanderer" bot taps through the app
-   and the core reports JS errors, dead ends and sideways scrolling. Grow it into real play:
-     1. Tag your app's controls with data-bot="…" (readings as data-bot-* attributes).
-     2. Write flows.js: how to do each thing (make a character, roll, rest, fight, advance…).
-     3. List every rule the rulebook defines in `rules` below (the rules inventory), then write
-        referee.js from the rulebook: work each result out from what is on screen, and report it
-        with ctx.verify(bot, ruleId, findings) so the report shows which rules a run really checked.
-     4. Replace playSession with your game's session: scenes, beats, fights, the end of a session.
-     5. Add `mutants` (planted bugs) and run `npx play-bots mutate` to prove the referee catches them.
-   Porting guide: node_modules/play-bots/README.md. In Claude Code: "port the play bots to this game". */
+/* Unfolding Machines adapter for play-bots — PUM v9 · SUM v8 Rev2 · GUM v2.2, solo.
+   Modes:
+     solo — a short session through the real screens: open a scene, ask, call beats, judge them,
+            roll SUM tables, close the scene. The referee checks every roll against the books.
+     tour — the full playthrough: an empty app to four finished storylines (Standard, Journey,
+            Customized, Sandbox), every function and every checked rule used at least once,
+            each step recorded with a picture for the published walkthrough.
+   The dice stay the app's own (crypto); `setDice` queues the next faces through the same
+   source, so a set roll still goes through every line of code that ships. */
+const fs = require("fs");
+const path = require("path");
 const F = require("./flows");
-const ref = require("./referee");
+const tour = require("./tour");
+const RULES = require("./rules");
 
-const MODES = ["solo"];   // e.g. "solo", "p2-gm", "p3-co"; add "-tabs" modes with network(mode) for a phone each
+const MODES = ["solo", "tour"];      // append new modes at the end (seeds derive from the index)
+
+// Installed before the app boots on every page: the dice hook, then (once) the first-launch
+// state the play bots want — the notes open, no saved game.
+const DICE_HOOK = `(() => {
+  if (window.__pbHook) return; window.__pbHook = true; window.__pbQueue = [];
+  const real = crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues = (buf) => {
+    if (buf instanceof Uint32Array && buf.length === 1 && window.__pbQueue.length) { buf[0] = window.__pbQueue.shift() - 1; return buf; }
+    return real(buf);
+  };
+})();`;
 
 module.exports = {
-  name: "unfolding-machines",
-  appRoot: ".",                 // the folder to serve, relative to the project root (e.g. "dist", "public")
-  entry: "/index.html",         // the page to open
+  name: "Unfolding Machines",
+  appRoot: ".",
+  entry: "/index.html",
   viewport: { width: 390, height: 844 },
-  blockRoutes: [],              // URL globs to block on one-device runs (e.g. "**/firebasejs/**" for a local-only run)
+  blockRoutes: [],
   modes: MODES,
-  quickModes: MODES,            // what `play-bots run --quick` (and your CI) plays
-  quick: { sessions: 1, scenes: 2, beats: 6 },
-  full: { sessions: 3, scenes: 3, beats: 12 },
-  modeLabel: (m) => ({ solo: "Solo (1 player)" }[m] || m),
-  // Seats: [{ role: "player" | "gm", seat, device? }] — device = index into network(mode).devices.
-  seats: (m) => [{ role: "player", seat: 1 }],
-  // A phone each (optional): return { devices: ["GM's phone", "P1's phone"], rulesFile: "database.rules.json", sdk: "**/firebasejs/**" }
-  network: (m) => null,
+  quickModes: ["solo"],
+  quick: { sessions: 1, scenes: 1, beats: 3 },
+  full: { sessions: 2, scenes: 2, beats: 4 },
+  modeLabel: (m) => ({ solo: "Solo · one session", tour: "Solo · the full playthrough (four storylines)" }[m] || m),
+  seats: () => [{ role: "player", seat: 1 }],
+  network: () => null,
 
-  // Device storage before the app boots (first load only): skip tutorials, set modes.
-  initScript(m) {
-    return `(() => { try { if (localStorage.getItem("bots.init")) return; localStorage.setItem("bots.init", "1"); } catch (_) {} })();`;
-  },
+  // Service workers would cache across runs; the bots want the files as served.
+  initScript: () => DICE_HOOK + `(() => { try { if (localStorage.getItem("bots.init")) return; localStorage.setItem("bots.init", "1"); } catch (_) {} })();`,
 
-  // The rules inventory: every number, table and procedure in the rulebook, one entry each, written
-  // from the book (not from the referee). status: "checked" (a ctx.verify check exists) · "manual"
-  // (GM judgement, flavour — say why) · "gap" (not checked yet — say why). The report shows coverage.
-  rules: [
-    // { id: "roll", rule: "A test succeeds on d20 ≤ skill", cite: "Core p. 12", status: "checked" },
+  rules: RULES,
+  mutants: [
+    { id: "yesno-off-by-one", rule: "yesno-d10", file: "src/rules.js", find: "rows[roll - 1]", replace: "rows[roll % 10]" },
+    { id: "keep-low-is-high", rule: "sum-bias", file: "src/roller.js", find: 'if (bias === "low") kept = Math.min(...rolls);', replace: 'if (bias === "low") kept = Math.max(...rolls);' },
+    { id: "word-pairing", rule: "enrich-d100", file: "src/rules.js", find: "Math.ceil(roll / 2) - 1", replace: "Math.floor(roll / 2)" },
   ],
-  // Planted bugs (npx play-bots mutate): { id, rule, file, find, replace, modes? } — each must be caught.
-  mutants: [],
 
-  // The core's names → your tags (identity unless listed). "dialog-close" closes the top dialog.
-  screenMap: { "dialog-close": { css: "[role=dialog] [aria-label*=lose i], dialog[open] [aria-label*=lose i], .modal-close" } },
-
-  // What each play style looks for in this game (classes, stat order…).
+  screenMap: { "dialog-close": { css: ".modal .modal-actions button:last-child" }, toast: { css: ".toast" } },
   styleHints: { fighter: {}, caster: {}, cautious: {}, chaos: {} },
 
   async setup(ctx) {
-    const p = ctx.bots.find((b) => b.role === "player");
-    await ctx.act(p, "open the app", async () => { await F.wait(ctx, 300); });
+    const p = ctx.bots[0];
+    if (ctx.mode === "tour") {
+      ctx.mem.walk = { steps: [], chapters: [], n: 0, chapter: "" };
+      await tour.startCoverage(ctx);
+      return;
+    }
+    await ctx.act(p, "prepares a game", () => tour.quickPrep(ctx, p));
   },
 
   async playSession(ctx, si) {
-    const p = ctx.bots.find((b) => b.role === "player");
-    for (let k = 0; k < ctx.opts.beats * ctx.opts.scenes; k++) await ctx.act(p, "wanders", () => F.wander(ctx, p));
+    const p = ctx.bots[0];
+    if (ctx.mode === "tour") { if (si === 0) await tour.play(ctx, p); return; }
+    await tour.quickSession(ctx, p);
   },
 
-  async finish(ctx) {},
+  async finish(ctx) {
+    if (ctx.mode !== "tour") return;
+    await tour.stopCoverage(ctx);
+    const w = ctx.mem.walk;
+    fs.mkdirSync(F.walkDir(), { recursive: true });
+    const st = await F.state(ctx);
+    fs.writeFileSync(path.join(F.walkDir(), "walkthrough.json"), JSON.stringify({
+      at: new Date().toISOString(), seed: ctx.seed, chapters: w.chapters, steps: w.steps,
+      coverage: ctx.mem.coverage || null, rules: RULES,
+      verified: ctx.mem.verified || {}, journal: st ? ((st.games || [])[0] || {}).journal || [] : [],
+    }, null, 1));
+  },
 
-  // The story the bots wrote, for the report: [{ kind, text }]
-  async story(ctx) { return []; },
+  async story(ctx) {
+    const st = await F.state(ctx);
+    const g = st && (st.games || []).find((x) => x.id === st.activeGameId);
+    return g ? [...g.journal].reverse().slice(-60).map((e) => ({ kind: e.kind, text: [e.title, e.detail].filter(Boolean).join(" — ") })) : [];
+  },
 
-  // Checked after every bot action: [{ type?, message, detail? }]
   async invariants(ctx) {
     const out = [];
     const wide = await ctx.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth).catch(() => 0);
-    if (wide > 2) out.push({ message: `The page scrolls sideways (${wide}px)` });
+    if (wide > 2) {
+      const who = await ctx.page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > W + 2).slice(-4).map((e) => e.tagName.toLowerCase() + "." + [...e.classList].join(".") + " → " + Math.round(e.getBoundingClientRect().right)).join("; "); }).catch(() => "");
+      out.push({ type: "invariant", message: `The page scrolls sideways (${wide}px) — ${who}` });
+    }
+    const t = await ctx.screen.read("track");
+    if (t) {
+      const c = +t.crossed, n = +t.total;
+      if (c < 0 || c > n) out.push({ type: "invariant", message: `The track shows ${c} of ${n} boxes crossed` });
+      if (n > 0 && (c === n) !== (t.resolved === "1")) out.push({ type: "rules", message: `Track ${c}/${n} but resolved=${t.resolved} (PUM p. 7: a full track resolves the scope)` });
+    }
     return out;
   },
 
-  // The UX bots (npm run bots:ux): tasks a person does, by visible label, with budgets.
-  // See node_modules/play-bots/README.md, "UX bots". Uncomment and adapt:
-  // ux: {
-  //   tasks: [{ id: "first-action", goal: "Do the first thing the game asks", budget: { taps: 5, seconds: 30 },
-  //     async run(u) { await u.tap("Start", { result: true }); } }],
-  //   jargon: [{ word: "initiative", plain: "turn order" }],
-  //   result: ".result", nav: "nav", dialog: "[role=dialog]",
-  // },
+  // Rules checks (npx play-bots rules) — see rulebook.js.
+  rulebook: require("./rulebook"),
+  ui: require("./ui"),
+  ux: require("./ux"),
+  health: { budgets: { loadMs: 6000, bytes: 6_000_000, requests: 150 }, update: { sw: "service-worker.js" } },
+  explore: { avoid: [/erase everything/i, /delete the current game/i, /clear the journal/i, /^import/i, /^delete$/i], text: ["", "  ", "x".repeat(400), "<b>bold</b>", "Ünïcödé ✦"] },
 
-  // The AI player's driver (play-bots drive …): optional hooks, see node_modules/play-bots/lib/drive.js.
   drive: {
-    // route: "() => location.hash.slice(1) || 'home'",
-    // stateLines: "() => [ 'HP: ' + (document.querySelector('[data-bot=hp]')?.textContent || '?') ]",
-    // verbs: { journal: { help: "the whole story", run: async ({ page }) => page.evaluate(() => …) } },
+    route: "() => (document.body.dataset.tab || '?') + '/' + (document.body.dataset.section || '')",
+    stateLines: "() => { const t = document.querySelector('[data-bot=track]'); return t ? ['Track: ' + t.dataset.botCrossed + '/' + t.dataset.botTotal] : []; }",
   },
 };

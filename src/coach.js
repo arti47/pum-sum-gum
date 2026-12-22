@@ -243,7 +243,7 @@ export function coachCard({ compact = false, brief = false, newcomer = false, ne
   const copy = SESSION_STAGES[stage];
   if (!copy) return null;
 
-  const card = el("div", { class: `card coach-card${compact ? " compact" : ""}` });
+  const card = el("div", { class: `card coach-card${compact ? " compact" : ""}`, "data-bot": "coach", "data-bot-stage": stage });
   add(card, el("div", { class: "card-head" },
     el("h2", { text: copy.title }),
     el("span", { class: "cite", text: "what now" })
