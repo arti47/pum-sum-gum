@@ -44,7 +44,10 @@ for (const [tab, section] of ROUTES) {
     const vh = window.innerHeight;
     const docH = document.documentElement.scrollHeight;
     const controls = [...document.querySelectorAll("#screen button, #screen .btn, #screen input, #screen select, #screen textarea")];
-    const visible = controls.filter((c) => c.offsetParent !== null);
+    // A word tapped for its meaning inside a sentence (.gl-term) is an inline
+    // target, which WCAG 2.5.8 exempts: its size is set by the line of text it
+    // sits in. Every other control is held to the floor.
+    const visible = controls.filter((c) => c.offsetParent !== null && !c.classList.contains("gl-term"));
     const taps = visible.map((c) => {
       const label = c.closest("label") || c;
       const r = label.getBoundingClientRect();

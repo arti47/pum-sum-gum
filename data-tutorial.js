@@ -821,6 +821,8 @@ const REFERENCE = [
         "Suggest a starting situation (prep step 2) → rolls GUM's plot seed into Mission, Starting point and Game notes, without leaving prep. Pressed again it reads Suggest another and replaces the last suggestion, as long as you have not edited it; Undo the suggestion puts the fields back as they were; and any prep field with text in it carries Clear beside its label.",
         "Name your protagonist — asked after 'Add as a protagonist', so the rolled text becomes the notes and you supply the name.",
         "The coach card in the middle of the Table — a heading saying where you are, a sentence of what is true, Show me the steps; on the Table its button is the floating one. Its button is whichever of these the moment calls for: Prepare a game · Write the starting point · Open a scene · Open the next scene · Back to the scene · Go to the beat · Call the beat that ends it · Write how it ended · Start the next plot sheet.",
+        "Coming back after a while, the coach card opens with Last time: the newest three things in this storyline, your own words first, and Read it all to open the journal.",
+        "Book words a first-timer may not know carry a dotted underline the first time they appear on a screen: tap one for its plain meaning, with Open the glossary for the full entry.",
         "Beside it, at some stages only: Ask an oracle · Call a plot beat · Write it down · Read the whole story.",
         "Where does this open? → Starting point — the dialog the coach opens when the starting point is still blank.",
         "How did it end? → The ending — the dialog that closes a storyline. It writes an Endings entry into the journal and marks the scope finished.",

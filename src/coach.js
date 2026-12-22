@@ -18,6 +18,7 @@ import { isResolved, isEnded, hasTrack, crossed, trackLength } from "./derived.j
 import { go, render } from "./router.js";
 import { Settings } from "./settings.js";
 import { openBeatSheet } from "./sheet.js";
+import { writeEntryDialog } from "./journal.js";
 
 // The beat controls are further down THIS screen, so "go to the beat" is a
 // scroll, not a navigation. Three coach actions used go("play","track") from
@@ -31,7 +32,10 @@ function scrollToBeat() {
   if (el) { el.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   // No beat on the table and no call in view: the Table's Beat sheet is where
   // a beat is called, so go there and open it.
-  if (document.body.dataset.tab !== "play") go("play", "track");
+  // Inside an open scene the beat is called and judged on the scene itself.
+  const scope = store.currentScope();
+  const inScene = document.body.dataset.tab === "scene" && scope && scope.openScene;
+  if (document.body.dataset.tab !== "play" && !inScene) go("play", "track");
   if (!document.getElementById("beat-controls")) openBeatSheet();
 }
 // The same defect as scrollToBeat, in the place coachStrip() created: the strip
@@ -146,7 +150,7 @@ function extrasFor(stage) {
     ];
   }
   if (stage === "scene-over" || stage === "first-scene") {
-    return [{ label: "Write it down", run: () => go("journal", "entries") }];
+    return [{ label: "Write it down", run: () => { go("journal", "entries"); writeEntryDialog(); } }];
   }
   if (stage === "closed") {
     return [{ label: "Read the whole story", run: () => go("journal", "entries") }];
@@ -236,6 +240,29 @@ export function coachStrip({ onScene = false } = {}) {
 // furniture above the track for someone who has.
 // `brief` is the form shown while a beat is on the table: the beat card below
 // carries its own steps, so the coach keeps only where you are.
+// Coming back after a while, the card for now opens with where the story stood
+// (stranger playtest: a week later the Table said only "it is in the journal").
+// Read from the record, nothing stored: the newest three things in this scope,
+// the player's own words first.
+const AWAY_MS = 8 * 60 * 60 * 1000;
+function lastTime(game, scope) {
+  if (!game || !scope) return null;
+  const mine = game.journal.filter((e) => e.scopeId === scope.id && e.kind !== "prep");
+  if (!mine.length || Date.now() - mine[0].ts < AWAY_MS) return null;
+  const line = (e) => [e.title, e.detail].filter(Boolean).join(" — ") + (e.note ? ` (${e.note})` : "");
+  // A bare kind name ("Modified proposal") with nothing in it reminds no one.
+  const recent = mine.slice(0, 12).filter((e) => e.detail || e.note || (e.title || "").length > 30);
+  const own = recent.filter((e) => e.kind === "note" || e.kind === "ending");
+  const picked = [...own, ...recent.filter((e) => !own.includes(e))].slice(0, 3)
+    .sort((a, b) => a.ts - b.ts).map(line).filter(Boolean);
+  if (!picked.length) return null;
+  const ol = el("ul", { class: "last-time" });
+  for (const t of picked) add(ol, el("li", { text: t.length > 160 ? t.slice(0, 157) + "…" : t }));
+  return el("div", { class: "coach last-time-box", "data-bot": "recap" },
+    el("strong", { text: "Last time:" }), ol,
+    el("button", { class: "btn small", onclick: () => go("journal", "entries") }, "Read it all"));
+}
+
 export function coachCard({ compact = false, brief = false, newcomer = false, newcomerLine = null, bare = false } = {}) {
   const game = store.activeGame();
   const scope = store.currentScope();
@@ -249,6 +276,8 @@ export function coachCard({ compact = false, brief = false, newcomer = false, ne
     el("span", { class: "cite", text: "what now" })
   ));
   add(card, el("p", { text: copy.say }));
+  const recap = lastTime(game, scope);
+  if (recap) add(card, recap);
 
   // The steps are the point. An earlier version gave only the button and a line
   // of advice — "keep playing, ask an oracle when you do not know" — which

@@ -6,11 +6,12 @@ import { explain, actionBar, resultCard, toast, modal, promptModal, emptyState, 
 import * as store from "./store.js";
 import { rollSum, journalRoll, diceText } from "./roller.js";
 import { sumTable } from "./rules.js";
-import { keepCard } from "./sheet.js";
+import { keepCard, openBeatSheet, beatInScene } from "./sheet.js";
 import { sectionNav, render, go } from "./router.js";
 import { openRule } from "./screens.js";
 import { SUM_TABLES, SUM_SECTIONS, BIAS_NOTE } from "../data-sum.js";
 import { SCENE_PLAY_STEPS } from "../data-guidance.js";
+import { writeEntryDialog } from "./journal.js";
 import { registerClearer } from "./viewstate.js";
 import { coachStrip, nextMove, tableBack } from "./coach.js";
 
@@ -98,6 +99,8 @@ function renderArc(host, scope) {
     ));
     add(card, el("p", { class: "cite", text: "Opened " + fmtTime(open.openedAt) }));
     if (open.opener) add(card, el("p", { class: "scene-opener", text: open.opener }));
+    const beat = beatInScene(scope);
+    if (beat) add(card, beat);
     if (checks) {
       add(card, el("h3", { text: `Interventions (${checks})` }));
       for (const iv of open.interventions) {
@@ -118,7 +121,7 @@ function renderArc(host, scope) {
     add(card, el("h3", { text: "While you play" }));
     const moves = {
       oracle: ["Ask an oracle", () => go("oracles", "yesno")],
-      beat: ["Call a plot beat", () => go("play", "track")],
+      beat: ["Call a plot beat", () => openBeatSheet()],
       table: ["Roll a SUM table", () => go("scene", "sum")],
       intervene: ["Roll an intervention check", intervene],
       close: ["Roll a scene closure", () => closeSceneFlow(open)],
@@ -137,10 +140,11 @@ function renderArc(host, scope) {
     }
     add(card, ol);
   } else {
-    add(card, el("div", { class: "card-head" }, el("h2", { text: "No scene open" })));
+    // Said as the question it is: "No scene open" over more choices read as the
+    // button not having worked (stranger playtest). The two ways in come first.
+    add(card, el("div", { class: "card-head" }, el("h2", { text: "How does this scene begin?" })));
     if (last && last.result.table.section === "controller") add(card, renderLast());
-    add(card, el("p", { class: "muted", text: "Stuck on where to begin, or would rather not decide? Let the opener choose your focus — or write it yourself." }));
-    add(card, biasRow());
+    add(card, el("p", { class: "muted", text: "No scene is open yet. Roll SUM's opener to choose your focus, or say it yourself." }));
     add(card, el("div", { class: "btn-row" },
       el("button", { class: "btn primary", onclick: openByRoll }, "Roll a scene opener"),
       el("button", {
@@ -159,6 +163,7 @@ function renderArc(host, scope) {
         }),
       }, "Open it myself")
     ));
+    add(card, biasRow());
   }
   add(host, card);
 
@@ -172,10 +177,12 @@ function renderArc(host, scope) {
       actionBar({
         label: "Call this scene's beat", context: "narrate first",
         secondary: { label: "Close", onClick: () => closeSceneFlow(open) },
-        onClick: () => go("play", "track"),
+        onClick: () => openBeatSheet(),
       });
     } else if (move && move.stage === "beat-open") {
-      actionBar({ label: "Go to the beat", context: "a beat is waiting", onClick: () => go("play", "track") });
+      // The beat is on this card: as on the Table, nothing is docked, so its own
+      // judgement is the one orange button — a docked "Go to the beat" pointed at it.
+      if (!beatInScene(scope)) actionBar({ label: "Go to the beat", context: "a beat is waiting", onClick: () => openBeatSheet() });
     } else {
       actionBar({
         label: "Close the scene",
@@ -185,7 +192,14 @@ function renderArc(host, scope) {
       });
     }
   } else {
-    actionBar({ label: "Roll a scene opener", context: "no scene open", onClick: openByRoll });
+    // Between scenes the coach decides: once the storyline is over (or not yet
+    // begun) its move is the next one, and another opener would loop past it.
+    const move = nextMove();
+    if (move && ["no-start", "resolved", "ended", "closed"].includes(move.stage)) {
+      actionBar({ label: move.label, context: move.context, onClick: move.run });
+    } else {
+      actionBar({ label: "Roll a scene opener", context: "no scene open", onClick: openByRoll });
+    }
   }
 }
 
@@ -215,12 +229,14 @@ function closeSceneFlow(open) {
     title: "Scene closed",
     body: el("div", null,
       el("p", null, el("strong", { text: r.answer })),
+      // The app's own words, not SUM's: the closure is a prompt to interpret.
+      el("p", { class: "muted", text: "Decide what this means for your story: how the scene leaves things, and what it sets up next." }),
       el("div", { class: "card" },
         el("h3", { text: "What changed" }),
         el("ul", null,
           el("li", { text: `The scene ran about ${mins} minute${mins === 1 ? "" : "s"}.` }),
           el("li", { text: `${scene ? scene.interventions.length : 0} intervention check${scene && scene.interventions.length === 1 ? "" : "s"} fired.` }),
-          el("li", { text: "Two journal entries were written: the opener and this closure." })
+          el("li", { text: "Everything from this scene — the opener, every roll, your notes and this closure — is in the journal." })
         )
       )
     ),
@@ -230,7 +246,7 @@ function closeSceneFlow(open) {
       // The closure summary says two journal entries were written, and until now
       // it was the one step of the loop with no route to them: the first-run
       // probe had to go via the plot sheet to reach the record it had just made.
-      { label: "Write it down", onClick: () => go("journal", "entries") },
+      { label: "Write it down", onClick: () => { go("journal", "entries"); writeEntryDialog(); } },
       {
         label: "Undo",
         onClick: () => {

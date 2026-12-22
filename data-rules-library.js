@@ -97,6 +97,7 @@ export const GLOSSARY = [
 
   // --- the oracles ---------------------------------------------------------
   { id: "oracle", group: "Asking the oracles", term: "Oracle", aka: ["oracles", "an oracle"], page: "PUM p.8", body: "A table you ask when you genuinely do not know, or would rather not decide. Yes/No, descriptive, story, quantifier and the granular variant." },
+  { id: "strong-answer", group: "Asking the oracles", term: "Strong yes, Strong no", aka: ["strong yes", "strong no", "yes but", "no but"], page: "PUM p.12", body: "In this app's words: the Yes/No oracle answers in shades. A plain Yes is a yes; a Strong yes is a yes with emphasis — more firmly, or more than you asked. \"Yes, but\" and \"No, but\" add a catch. You decide what the shade means in your story." },
   { id: "register", group: "Asking the oracles", term: "Register", aka: ["register", "registers", "deterministic", "subjective"], page: "PUM p.12", body: "Who is answering a Yes/No question: the universe (Deterministic), a character's own view (Subjective), or someone talking to you (Conversation)." },
   {
     id: "pum-bias", group: "Asking the oracles", term: "Bias (PUM's version)",
@@ -198,6 +199,26 @@ export const GLOSSARY = [
     id: "cast", group: "This app's words", term: "Cast",
     aka: ["cast", "notable character"], page: "this app's word, for PUM p.28's notable characters",
     body: "Everyone and everywhere your game has met: people and places you can bring back later. SUM's character tables roll against a cast entry and stick their results to it.",
+  },
+  {
+    id: "pum-sum", group: "This app's words", term: "PUM and SUM", aka: ["pum", "sum", "plot unfolding machine", "scene unfolding machine"], page: "this app's word",
+    body: "The two books this app plays. PUM, the Plot Unfolding Machine, moves the story: the plot track, beats and the oracles you ask. SUM, the Scene Unfolding Machine, fills in the scene you are in: how it opens, what interrupts it, how it closes. The coloured mark on each button says which book it belongs to.",
+  },
+  {
+    id: "node-slot", group: "This app's words", term: "Node slot (1-2, 3-4…)", aka: ["node slot", "slot 1-2", "slot 3-4"], page: "PUM p.25",
+    body: "Each line in a plot-node list is a slot, numbered by the die faces that land on it. A five-slot list rolls 1d10, so slot 1-2 comes up on a 1 or a 2, slot 3-4 on a 3 or a 4, and so on. An empty slot is a place for you to write a node.",
+  },
+  {
+    id: "caveat", group: "The game machine", term: "Caveat, opposition", aka: ["caveat", "opposition"], page: "GUM pp.4–7",
+    body: "Two of the six lines in GUM's plot seed. The caveat is something the protagonists do not know yet, or a complication on the mission; the opposition is who or what stands against them. Both are prompts: rewrite them into your own story.",
+  },
+  {
+    id: "macguffin", group: "The plot machine", term: "MacGuffin", aka: ["macguffin"], page: "PUM p.28",
+    body: "An object the story revolves around — the thing everyone wants, whatever it actually does. PUM lists it among the useful findings you can write as a plot node.",
+  },
+  {
+    id: "session-break", group: "This app's words", term: "Session break", aka: ["session break"], page: "this app's word",
+    body: "A bookmark you put in the journal where you stopped playing for the day. Neither book has a session procedure, so nothing is reset or rolled; it only helps you find your place.",
   },
   {
     id: "journal", group: "This app's words", term: "Journal",

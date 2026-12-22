@@ -510,6 +510,13 @@ function beatArea(scope) {
   return beats;
 }
 
+// The beat waiting on the table, drawn inside the open scene, so a beat called
+// from the scene is read and judged there (the stranger playtest: leaving the
+// scene for the Table read as the scene having closed). Same card, same gate.
+export function beatInScene(scope) {
+  return openBeat ? beatArea(scope) : null;
+}
+
 // Permission: a scope ends when you say it ends. The track is one way to get
 // there; it is not the only one, and on a trackless sheet it is not available
 // at all. Reversible, because calling it early is a judgement, not a mistake.
@@ -800,7 +807,9 @@ function beatChooser(scope, { inSheet = false } = {}) {
   add(wrap, el("div", { class: "beat-calls" },
     el("button", { class: "btn beat-pick pick-proposal", "aria-label": "Modified proposal", "data-rule": "beat-triggers", onclick: call(doProposal) },
       el("strong", { text: "Modified proposal" }), el("small", { text: "I know roughly what happens next" })),
-    el("button", { class: "btn beat-pick pick-prompt", "aria-label": "Random prompt", "data-rule": "beat-triggers", onclick: call(doPrompt) },
+    // In the sheet the dialog is its own screen and needs its one orange call;
+    // on the Table the docked bar carries it, so the card's pair stay plain.
+    el("button", { class: `btn beat-pick pick-prompt${inSheet ? " primary" : ""}`, "aria-label": "Random prompt", "data-rule": "beat-triggers", onclick: call(doPrompt) },
       el("strong", { text: "Random prompt" }), el("small", { text: "I don't know what happens next" }))
   ));
   add(wrap, triggersFold());
@@ -914,7 +923,7 @@ function beatCard(scope) {
       title: "Note this beat",
       label: "What happened?",
       multiline: true,
-      onSubmit: (v) => { if (v) store.updateJournal(b.journalId, { note: v }); toast("Noted."); },
+      onSubmit: (v) => { if (v) store.updateJournal(b.journalId, { note: v }); toast("Noted."); render(); },
     }),
   });
 
@@ -922,6 +931,7 @@ function beatCard(scope) {
     variant: "card",
     bot: b,
     onKeep: keepCard(b.journalId),
+    note: ((store.activeGame() || {}).journal || []).find((e) => e.id === b.journalId)?.note || "",
     kind: isProposal ? "Modified proposal" : "Random prompt",
     answer: b.text,
     second: isProposal

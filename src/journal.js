@@ -186,19 +186,37 @@ function renderEntries(host, game) {
         },
       }),
     },
-    onClick: () => promptModal({
-      // no-inspire: the journal records play; rolling here invents over it.
-      title: "Write in the journal",
-      label: "What happened?",
-      multiline: true,
-      hint: "Your own words, in among the rolls: what your characters did, what you decided, where the scene went. Nothing here changes the game — it is the record you read back.",
-      onSubmit: (v) => { if (v) { store.addJournal({ kind: "note", title: "", detail: v }); render(); } },
-    }),
+    onClick: () => writeEntryDialog(),
+  });
+}
+
+// Your own words, in among the rolls. After saving, the page goes to the entry
+// and marks it: left scrolled down, the new entry sat out of sight at the top
+// and read as lost (stranger playtest).
+export function writeEntryDialog() {
+  promptModal({
+    // no-inspire: the journal records play; rolling here invents over it.
+    title: "Write in the journal",
+    label: "What happened?",
+    multiline: true,
+    hint: "Your own words, in among the rolls: what your characters did, what you decided, where the scene went. Nothing here changes the game — it is the record you read back.",
+    onSubmit: (v) => {
+      if (!v) return;
+      const rec = store.addJournal({ kind: "note", title: "", detail: v });
+      render();
+      const node = document.getElementById("je-" + rec.id);
+      if (node) {
+        node.scrollIntoView({ block: "center" });
+        node.classList.add("just-written");
+        setTimeout(() => node.classList.remove("just-written"), 2400);
+      }
+    },
   });
 }
 
 function entryEl(e, withTime = true) {
   const wrap = el("div", {
+    id: "je-" + e.id,
     class: `entry jentry${(e.attachments || []).length ? " has-attach" : ""}`,
     "data-kind": e.kind,
     "data-bot": "journal-entry", "data-bot-kind": e.kind, "data-bot-id": e.id,

@@ -142,6 +142,9 @@ export function renderWizard(host) {
   if (step === 4) stepNodes(host);
 
   const legal = legalNow();
+  // Said on the page as well as in the bar: on a phone the bar's context line can
+  // be dropped, and a grey Next with no reason read as broken (stranger playtest).
+  add(host, el("p", { class: "wz-why", role: "status", hidden: legal.ok ? "" : null, text: legal.why }));
   actionBar({
     label: step === STEPS.length - 1 ? "Start playing" : "Next",
     context: legal.ok ? `step ${s.n}/${STEPS.length}` : legal.why,
@@ -164,6 +167,8 @@ function refreshBar() {
   const ctx = document.querySelector("#action-bar .ab-ctx");
   if (btn) btn.disabled = !legal.ok;
   if (ctx) ctx.textContent = legal.ok ? `step ${STEPS[step].n}/${STEPS.length}` : legal.why;
+  const why = document.querySelector(".wz-why");
+  if (why) { why.hidden = legal.ok; why.textContent = legal.why; }
 }
 
 // A protagonist's name typed but not yet added. Next adds it: the step asks
@@ -183,7 +188,7 @@ function addTypedProtagonist() {
 // Legality per step (template §9.2 Phase 1).
 function legalNow() {
   if (step === 0 && !draft.title.trim()) return { ok: false, why: "Name the game to continue" };
-  if (step === 1 && !draft.scopeName.trim()) return { ok: false, why: "Name the plot scope to continue" };
+  if (step === 1 && !draft.scopeName.trim()) return { ok: false, why: "Give the storyline a name (Plot scope name) to continue" };
   if (step === 2 && !draft.protagonists.length && !pcTyped.name.trim()) return { ok: false, why: "Name a protagonist" };
   return { ok: true, why: "" };
 }
@@ -206,7 +211,9 @@ function filledNote() {
   return el("div", { class: "coach wz-filled" },
     el("strong", { text: `Filled from ${filled.from}: ` }),
     `${where.join(", ")}${onScope && step !== 1 ? " (step 2)" : ""}. Read it, change anything, keep what fits.`,
-    el("div", { class: "cite", text: filled.dice }),
+    // Every die face is still shown (§1.1), one tap down: a row of table names
+    // and numbers meant nothing to a first-timer reading the suggestion.
+    el("details", { class: "wz-rolls" }, el("summary", { text: "Show the rolls" }), el("div", { class: "cite", text: filled.dice })),
     filled.before ? el("button", {
       class: "btn small", onclick: () => { undoFilled(); render(); },
     }, "Undo the suggestion") : null

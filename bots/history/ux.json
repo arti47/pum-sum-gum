@@ -302,5 +302,116 @@
    "surprise": 8,
    "confusion": 1
   }
+ },
+ {
+  "at": "2026-12-22T07:42:01.246Z",
+  "ease": 95,
+  "fails": 2,
+  "warns": 95,
+  "ease:newbie": 95,
+  "taps:prepare-a-game": 6,
+  "taps:ask-yes-no": 2,
+  "taps:call-a-beat": 3,
+  "taps:note-shows-on-answer": 4,
+  "taps:note-shows-on-beat": 4,
+  "taps:beat-stays-in-scene": 2,
+  "taps:roll-sum-table": 3,
+  "taps:close-the-scene": 2,
+  "taps:read-the-journal": 1,
+  "taps:write-a-node": 4,
+  "taps:find-a-rule": 2,
+  "byPersona": {
+   "newbie": 95
+  },
+  "kinds": {
+   "small-target": 41,
+   "a11y": 45,
+   "no-feedback": 2,
+   "surprise": 8,
+   "confusion": 1
+  }
+ },
+ {
+  "at": "2026-12-22T07:44:01.235Z",
+  "ease": 97,
+  "fails": 0,
+  "warns": 69,
+  "ease:newbie": 97,
+  "taps:prepare-a-game": 6,
+  "taps:ask-yes-no": 2,
+  "taps:call-a-beat": 3,
+  "taps:note-shows-on-answer": 4,
+  "taps:note-shows-on-beat": 4,
+  "taps:beat-stays-in-scene": 2,
+  "taps:roll-sum-table": 3,
+  "taps:close-the-scene": 2,
+  "taps:read-the-journal": 1,
+  "taps:write-a-node": 4,
+  "taps:find-a-rule": 2,
+  "byPersona": {
+   "newbie": 97
+  },
+  "kinds": {
+   "a11y": 45,
+   "small-target": 15,
+   "surprise": 8,
+   "confusion": 1
+  }
+ },
+ {
+  "at": "2026-12-22T08:43:18.302Z",
+  "ease": 96,
+  "fails": 3,
+  "warns": 72,
+  "ease:newbie": 96,
+  "taps:prepare-a-game": 6,
+  "taps:ask-yes-no": 2,
+  "taps:call-a-beat": 3,
+  "taps:note-shows-on-answer": 4,
+  "taps:note-shows-on-beat": 4,
+  "taps:beat-stays-in-scene": 2,
+  "taps:roll-sum-table": 3,
+  "taps:close-the-scene": 2,
+  "taps:read-the-journal": 1,
+  "taps:write-a-node": 4,
+  "taps:find-a-rule": 2,
+  "byPersona": {
+   "newbie": 96
+  },
+  "kinds": {
+   "a11y": 45,
+   "small-target": 15,
+   "low-contrast": 3,
+   "a11y-serious": 3,
+   "surprise": 8,
+   "confusion": 1
+  }
+ },
+ {
+  "at": "2026-12-22T08:53:34.141Z",
+  "ease": 97,
+  "fails": 0,
+  "warns": 71,
+  "ease:newbie": 97,
+  "taps:prepare-a-game": 6,
+  "taps:ask-yes-no": 2,
+  "taps:call-a-beat": 3,
+  "taps:note-shows-on-answer": 4,
+  "taps:note-shows-on-beat": 4,
+  "taps:beat-stays-in-scene": 2,
+  "taps:roll-sum-table": 3,
+  "taps:close-the-scene": 2,
+  "taps:read-the-journal": 1,
+  "taps:write-a-node": 4,
+  "taps:find-a-rule": 2,
+  "byPersona": {
+   "newbie": 97
+  },
+  "kinds": {
+   "a11y": 45,
+   "small-target": 17,
+   "surprise": 8,
+   "confusion": 1
+  }
  }
 ]

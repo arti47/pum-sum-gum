@@ -2254,3 +2254,51 @@ primary drawn brass on the rim and orange on a card; book words defined one tap 
 Rules rather than painted on every screen; a skip link at the top. **Reported, not changed:** pinch
 zoom is locked (axe `meta-viewport`) — the recorded design pays it back with Settings → Text size;
 reopening it is the owner's call.
+
+## Stranger playtest 1 (2026-12-22) — `/stranger-playtest`, persona: never played solo
+
+The `ux-stranger` agent played five stages from the screen alone (start · play a scene · reload
+part-way · finish and read back · return a week later): all reached, 39 steps, 8 surprises, 0
+stuck. Every finding was put to the owner one at a time; all fixed as chosen. No rule, roll,
+table or book text changed.
+
+**F-115 · A note was kept out of sight.** *Note it* on an answer and *Add a note* on a beat said
+"Noted." and left the card unchanged; the note surfaced only in the journal. Now shown on the card
+(`resultCard({ note })`), the card redrawn on save. Check `note-shows-on-answer`,
+`note-shows-on-beat`, watched failing first.
+
+**F-116 · Calling a beat from inside a scene left the scene.** The scene's *Call a plot beat*, its
+docked *Call this scene's beat* and *Go to the beat* all went to the Table. Now the Beat sheet rises
+over the scene and the beat card is drawn in the scene card (`sheet.beatInScene`); the coach's
+`scrollToBeat` stays put on an open scene. Same card, same gate. Check `beat-stays-in-scene`.
+
+**F-117 · A grey Next with no reason.** Prep step 2 after *Suggest a starting situation* fills the
+mission but not the name; the reason lived only in the docked bar's context line, which a phone can
+drop. Now said on the page (`.wz-why`); the dice row folds under *Show the rolls* (every face kept).
+
+**F-118 · "No scene open" over more choices.** The scene page before a scene now asks *How does this
+scene begin?*, the two ways in first, the Rule of Bias under them.
+
+**F-119 · The closure sheet frightened.** "Two journal entries were written: the opener and this
+closure" read as everything else lost; now *Everything from this scene … is in the journal*, and a
+line in the app's own words under SUM's closing line: *Decide what this means for your story*.
+
+**F-120 · The journal after writing.** *Write it down* opened the journal and stopped; it now opens
+the writing box over it (`journal.writeEntryDialog`). After saving, the page goes to the new entry
+and marks it (`.just-written`).
+
+**F-121 · Twenty words a first-timer could not read.** Six added to the glossary (47 terms): Strong
+yes/no, PUM and SUM, Node slot, Caveat and opposition, MacGuffin, Session break. Twenty-one terms are
+tappable where they stand (`glossary.tapTerms`, registered with `ui.registerScreenDecorator`): the
+first time each appears in running text on a screen it carries a dotted underline and opens its
+meaning — never inside a button, field, heading, the track or the player's own words, so no
+control's name changes. In simple view the three Yes/No registers fold under *Who is answering?*
+with Deterministic chosen. The word taps are inline targets in a sentence (WCAG 2.5.8 exception);
+the UX bots still list them as small, as warnings.
+
+**F-122 · Coming back, nothing said where the story stood.** After eight hours or more, the coach
+card opens with *Last time:* — the newest three things in the scope, the player's own words first,
+read from the journal — and *Read it all*.
+
+Also: the UX quiz's answer key read `data-total`/`data-crossed` where the tags are
+`data-bot-total`/`data-bot-crossed`, and marked a right answer wrong. Fixed in the adapter.

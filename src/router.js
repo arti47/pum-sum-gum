@@ -1,7 +1,7 @@
 // Tab routing + section nav (two-level navigation, §6.3.1) + live-state badges.
 
 import { el, add, clear, $ } from "./core.js";
-import { clearActionBar, modal, closeModal } from "./ui.js";
+import { clearActionBar, modal, closeModal, decorateScreen } from "./ui.js";
 import * as store from "./store.js";
 import { crossed, trackLength, hasTrack, isResolved, isEnded, currentSection, sectionsOf } from "./derived.js";
 import { plotSheet } from "./rules.js";
@@ -324,6 +324,7 @@ export function render() {
   document.body.dataset.section = current.section || "";
   if (fn) fn(screen, current.section);
   gatherHelp(screen);
+  decorateScreen(screen);
   const sub = $("#brand-sub");
   const game = store.activeGame();
   if (sub) sub.textContent = game ? game.title : "PUM v9 · SUM v8";

@@ -107,7 +107,13 @@ function oracleHint(text) {
 function renderYesNo(host) {
   const card = el("div", { class: "card" });
   add(card, el("h2", { text: "Yes or No" }));
-  add(card, el("p", { class: "muted", text: "Three registers of the same question — pick the one that matches who is answering." }));
+  // In simple view the three registers fold under one plain question, the
+  // book's first chosen (stranger playtest: a second exam right after asking).
+  const regHost = Settings.simple()
+    ? el("details", { class: "reg-fold" }, el("summary", { text: `Who is answering? ${(yesNoRegisters().find((r) => r.id === ynRegister) || {}).name || ""}` }))
+    : card;
+  if (regHost !== card && ynRegister !== "deterministic") regHost.open = true;
+  add(regHost, el("p", { class: "muted", text: "Three registers of the same question — pick the one that matches who is answering." }));
 
   // Who is answering, as three segments; the chosen one says what it means.
   const regs = yesNoRegisters();
@@ -119,9 +125,10 @@ function renderYesNo(host) {
       onclick: () => { ynRegister = reg.id; render(); },
     }, reg.name));
   }
-  add(card, seg);
+  add(regHost, seg);
   const chosen = regs.find((r) => r.id === ynRegister);
-  if (chosen) add(card, el("p", { class: "muted reg-blurb", text: chosen.blurb }));
+  if (chosen) add(regHost, el("p", { class: "muted reg-blurb", text: chosen.blurb }));
+  if (regHost !== card) add(card, regHost);
 
   // PUM's bias is a tool for a player who knows the oracles; a first game
   // does without it until "Show everything".
@@ -237,6 +244,7 @@ function commit(result, journal) {
 
 function renderLast() {
   const { result, entryId } = last;
+  const note = ((store.activeGame() || {}).journal || []).find((e) => e.id === entryId)?.note || "";
   const wrap = el("div");
 
   if (result.kind === "yesno" && result.needsChoice) {
@@ -294,6 +302,7 @@ function renderLast() {
       variant: "seal",
     bot: result,
     onKeep: keepCard(last.entryId),
+    note,
     kind, answer, second,
     question: result.question,
     dice: result.dice,
@@ -398,7 +407,7 @@ function rerollActions(result) {
         title: "Note this answer",
         label: "How did you read it?",
         multiline: true,
-        onSubmit: (v) => { if (v) store.updateJournal(last.entryId, { note: v }); toast("Noted."); },
+        onSubmit: (v) => { if (v) store.updateJournal(last.entryId, { note: v }); toast("Noted."); render(); },
       }),
     },
     {

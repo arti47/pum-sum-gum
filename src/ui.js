@@ -199,6 +199,12 @@ let explainDecorator = null;
 
 export function registerExplainDecorator(fn) { explainDecorator = fn; }
 
+// A screen decorator runs over a screen once it is drawn (the glossary's word
+// taps). Registered, so ui.js and the router know nothing of the glossary.
+let screenDecorator = null;
+export function registerScreenDecorator(fn) { screenDecorator = fn; }
+export function decorateScreen(node) { if (screenDecorator && node) screenDecorator(node); }
+
 export function explain(text, ruleId = null, onRuleLink = null, { closed = false, stay = false } = {}) {
   const body = el("div", { class: "body" });
   const paras = Array.isArray(text) ? text : [text];
@@ -359,7 +365,7 @@ let lastCardSig = "";
 
 // `variant` gives the result its object: a seal pressed into an oracle answer,
 // an index card for a beat, a torn slip for a SUM roll. Only the frame changes.
-export function resultCard({ kind, answer, second, question = "", dice = [], strip = null, actions = [], extra = null, variant = null, onKeep = null, bot = null }) {
+export function resultCard({ kind, answer, second, question = "", dice = [], strip = null, actions = [], extra = null, variant = null, onKeep = null, bot = null, note = "" }) {
   // A card on the table can be kept in the hand: its first action, and the
   // upward swipe.
   if (onKeep) actions = [{ label: "Keep in hand", onClick: onKeep }, ...actions];
@@ -390,6 +396,8 @@ export function resultCard({ kind, answer, second, question = "", dice = [], str
   add(body, el("div", { class: "result-answer", text: answer }));
   if (second) add(body, el("div", { class: "result-second" }, second));
   if (extra) add(body, extra);
+  // Your own note, shown where you wrote it: a note saved out of sight reads as lost.
+  if (note) add(body, el("p", { class: "result-note" }, el("span", { class: "result-note-k", text: "Your note" }), " " + note));
   if (strip) {
     add(body, el("div", { class: "strip" },
       el("div", { class: "strip-k", text: strip.label }),
