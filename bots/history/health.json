@@ -1,0 +1,38 @@
+[
+ {
+  "at": "2026-12-22",
+  "loadMs": 2484,
+  "fcp": 736,
+  "bytes": 362042,
+  "requests": 46,
+  "sessions": 20,
+  "msPerSession": 8451,
+  "heapMB": 5.4,
+  "storageKB": 53,
+  "fails": 3
+ },
+ {
+  "at": "2026-12-22",
+  "loadMs": 2476,
+  "fcp": 736,
+  "bytes": 362042,
+  "requests": 46,
+  "sessions": 20,
+  "msPerSession": 8751,
+  "heapMB": 6.8,
+  "storageKB": 85,
+  "fails": 2
+ },
+ {
+  "at": "2026-12-22",
+  "loadMs": 2496,
+  "fcp": 732,
+  "bytes": 362042,
+  "requests": 46,
+  "sessions": 20,
+  "msPerSession": 9531,
+  "heapMB": 6.8,
+  "storageKB": 86,
+  "fails": 0
+ }
+]

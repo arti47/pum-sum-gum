@@ -26,9 +26,21 @@
     "cycle:watch": "node tests/cycle.mjs --watch",
     "audit:functions": "node tests/audit-functions.mjs",
     "jargon": "node tests/tools/harvest-jargon.mjs",
-    "audit:hostile": "node tests/audit-hostile.mjs"
+    "audit:hostile": "node tests/audit-hostile.mjs",
+    "bots": "play-bots run",
+    "bots:quick": "play-bots run --quick",
+    "bots:ux": "play-bots ux",
+    "bots:ux:all": "play-bots ux --personas all",
+    "bots:explore": "play-bots explore",
+    "bots:health": "play-bots health",
+    "bots:rules": "play-bots rules",
+    "bots:ui": "play-bots ui",
+    "bots:trends": "play-bots trends"
   },
   "dependencies": {
     "playwright-core": "^1.62.1"
+  },
+  "devDependencies": {
+    "play-bots": "github:arti47/play-bots#v1.7.0"
   }
 }

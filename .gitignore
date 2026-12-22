@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 .playtest/*
 !.playtest/brief.md
+# play-bots
+bots/reports/
+bots/.drive/
+bots/.ux-drive/

@@ -201,6 +201,8 @@ function entryEl(e, withTime = true) {
   const wrap = el("div", {
     class: `entry jentry${(e.attachments || []).length ? " has-attach" : ""}`,
     "data-kind": e.kind,
+    "data-bot": "journal-entry", "data-bot-kind": e.kind, "data-bot-id": e.id,
+    "data-bot-dice": (e.dice || []).map((d) => `${d.label}:${d.value}${d.kept === false ? "x" : ""}`).join(","),
   });
   add(wrap, el("div", { class: "entry-head" },
     el("span", { class: "entry-kind", text: e.kind }),

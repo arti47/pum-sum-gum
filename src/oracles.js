@@ -258,6 +258,7 @@ function renderLast() {
     }
     add(wrap, resultCard({
       variant: "seal",
+      bot: result,
       onKeep: keepCard(last.entryId),
       kind: "Yes or No · bias",
       question: result.question,
@@ -291,6 +292,7 @@ function renderLast() {
 
   add(wrap, resultCard({
       variant: "seal",
+    bot: result,
     onKeep: keepCard(last.entryId),
     kind, answer, second,
     question: result.question,

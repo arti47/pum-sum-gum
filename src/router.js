@@ -255,6 +255,8 @@ function renderPlotHeader() {
     )
   );
   add(host, row);
+  // The spoken name starts with exactly the words on screen, so a voice user can say what they see (F-113).
+  const shown = [...row.children].map((c) => c.textContent.trim()).join(" ");
 
   if (hasTrack(scope)) {
     const mini = el("div", { class: "ph-mini", "aria-hidden": "true" });
@@ -273,9 +275,9 @@ function renderPlotHeader() {
     }
     add(host, mini);
     host.setAttribute("aria-label",
-      `Plot track: ${done} of ${total} boxes crossed${sec ? ", currently " + sec.name : ""}`);
+      `${shown} — plot track, ${done} of ${total} boxes crossed`);
   } else {
-    host.setAttribute("aria-label", `${sheet ? sheet.name : "Plot sheet"}: no plot track`);
+    host.setAttribute("aria-label", `${shown} — no plot track`);
   }
 }
 

@@ -2208,3 +2208,49 @@ after `controllerchange`. Offline boot verified in a browser.
 Phases 26–27 kept the paper sheet's structure. *Fix:* the card table — felt page, wooden rim,
 every reading surface a card via a scoped token set, decks for the three machines, dealt results,
 and a hand of kept cards (`journal[].hand`). Presentation and one stored flag; no rule touched.
+
+## Cycle 9 — the play bots (play-bots 1.7.0)
+
+The first audit by an outside instrument: play-bots, ported to this app as
+`bots/adapters/unfolding-machines`. A referee re-derives every roll from the data files and the
+books' procedures; a rulebook pins 14 rolls to their printed pages; 25 screens are photographed in
+two themes and two sizes plus four awkward ones; and 23 stranger personas try eight plain tasks.
+Every picture was looked at before it was approved.
+
+**F-112 · The resolve seal pushed a phone page sideways.** Found by the bot's sideways-scroll
+invariant on two seeds of the full playthrough, once each: the seal lands from 2.2× its size, and
+its first frame stuck 47px out of the track card. *Fix:* the sealed track card clips its own
+overflow. Measured 47px → 0 at frame 0; the seal still renders whole.
+
+**F-113 · Large text, a vanished track and two faint lines.** Found by the UI pass at twice the
+normal text size and on reading every picture: the page ran 74px wider than a phone on the Table
+and the Beat sheet and 154px on This scene; deck names broke mid-word ("Bea t"); the docked
+buttons ran 23–200px off the edge; the Home plot-sheet row squeezed its title into a column of
+letters; in the track sheet, light theme, the felt's cream ink sat on the dialog's cream and
+nearly vanished; "Read the rule →" was cream on cream in the Help sheet; the beat card's event
+line read 3.45:1 and its node line 4.39:1; and the docked bar sat outside every landmark, so a
+screen reader found it last. *Fix:* CSS only (deck names, tile labels, buttons and strips wrap
+between words, the tab bar grows with its labels, the arc wraps, the track sheet keeps its felt,
+the card's own inks on the help sheet and the strip, a card-scoped warning ink) and
+`role="region" aria-label="Next move"` on the docked bar. Then, from the stranger personas: the
+ABCD event's line on the beat card (4.39:1), the wide-screen ledger's book inks on the felt (PUM's
+read 1.85:1), and two names a voice user cannot say — the header's track button was named "Plot
+track: 2 of 11…" while it shows the scope's name (now it is named by exactly what it shows, then
+the count), and *Roll this list* was named "Roll 1d10 on …". 0 sideways scroll at large text
+after; no word, rule or roll changed.
+
+**F-114 · A double tap crossed a box on a beat nobody had read.** Found by the impatient-tapper
+persona, which double-taps: on the Beat sheet, *Random prompt*'s second tap landed on *It
+mattered — cross a box*, which the beat card puts in the same place, and the track advanced. The
+book's gate (PUM p.9, p.11) is that a beat is crossed only once it has been played out and judged.
+The same tap, on the docked button, skipped a prep step unseen — the plot sheet's choice — or
+pressed the next screen's move. *Fix:* the browser counts the second tap of a double tap as click
+2; the beat card's two judgements and the docked move ignore it. A single tap, a scripted click
+and the keyboard are unaffected (click 1, or 0). Confirmed by the persona before and after.
+
+**Accepted, with reasons** (in the adapter's `ui.accept` / `ux.accept`): sheets whose content
+scrolls under their sticky action row; five type faces and fourteen sizes, each with a job; the
+primary drawn brass on the rim and orange on a card; book words defined one tap away in Help and
+Rules rather than painted on every screen; a skip link at the top. **Reported, not changed:** pinch
+zoom is locked (axe `meta-viewport`) — the recorded design pays it back with Settings → Text size;
+reopening it is the owner's call.
