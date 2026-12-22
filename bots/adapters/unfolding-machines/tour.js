@@ -84,10 +84,28 @@ async function quickPrep(ctx, p) {
   await F.press(ctx, p, "Next", { page: true, sel: "#action-bar button" });
   await F.press(ctx, p, "Start playing", { page: true, sel: "#action-bar button" });
 }
+async function nextSheetIfDone(ctx, p) {
+  await F.closeModals(ctx); await F.goTab(ctx, p, "Table");
+  const now = await F.scopeNow(ctx);
+  const full = await ctx.page.evaluate(() => { const t = document.querySelector("[data-bot=track]"); return !!(t && t.dataset.botResolved === "1"); }).catch(() => false);
+  if (now && (full || now.closedAt)) {
+    await ctx.act(p, "starts the next plot sheet", async () => {
+      await F.closeModals(ctx); await F.goTab(ctx, p, "Setup"); await F.goSection(ctx, p, "Home");
+      await F.press(ctx, p, "New plot sheet", { page: true });
+      await F.fill(ctx, "Plot scope name", "The next thread " + Math.floor(ctx.rng.next() * 1000));
+      await submit(ctx, p); await F.closeModals(ctx);
+    });
+  }
+}
+
 async function quickSession(ctx, p) {
+  // Many sessions on one game fill the track (PUM p. 7: the storyline ends). A player then
+  // starts the next plot sheet, so the bot does too, through the same screens.
+  await nextSheetIfDone(ctx, p);
   await ctx.act(p, "opens a scene", async () => { await F.press(ctx, p, "Scene", { page: true, sel: "[data-bot=machine-scene]", aria: true }); await F.press(ctx, p, "Roll a scene opener", { page: true, soft: true }); });
   await F.referee(ctx, p);
   for (let k = 0; k < ctx.opts.beats; k++) {
+    await nextSheetIfDone(ctx, p);
     await ctx.act(p, "asks Yes or No", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Ask", { page: true, sel: "[data-bot=machine-ask]", aria: true }); await F.press(ctx, p, "Ask", { page: true, sel: "#action-bar button" }); });
     await F.referee(ctx, p);
     await ctx.act(p, "calls a beat", async () => { await F.goTab(ctx, p, "Table"); await F.press(ctx, p, "Beat", { page: true, sel: "[data-bot=machine-beat]", aria: true }); await F.press(ctx, p, ctx.rng.next() < 0.5 ? "Random prompt" : "Modified proposal"); });
@@ -165,6 +183,16 @@ chapter("3 · Preparing the game (PUM p. 3)", "PUM's four prep steps and the sta
     return ok > 0;
   }, { story: "A handful of the bot's own nodes in the other lists — three to five a list is plenty." });
   await S(ctx, p, "Start playing", () => bar(ctx, p, "Start playing"), { story: "The game exists. The Table opens: the track as a road, the card for now, and three decks — Ask, Beat, Scene." });
+  { // PUM p.3: the four prep steps, all in the record now the game exists.
+    const st = await F.state(ctx); const g = st && st.games && st.games.find((x) => x.id === st.activeGameId);
+    const sc = g && g.scopes.find((x) => x.id === g.activeScopeId); const bad = [];
+    if (!g || !g.title) bad.push("The game has no name after prep");
+    if (!sc || !sc.name || !sc.mission) bad.push("The plot scope or its mission did not reach the record");
+    if (!g || !g.protagonists.length) bad.push("No protagonist reached the record");
+    if (!sc || !sc.sheetId) bad.push("No plot sheet was chosen");
+    if (!sc || !Object.values(sc.nodes || {}).some((l) => l.some(Boolean))) bad.push("No plot node reached the record");
+    await verify(ctx, p, "game-prep", bad);
+  }
 });
 
 chapter("4 · The Table", "The play surface, and the ways round it.", async (ctx, p) => {

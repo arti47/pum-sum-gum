@@ -2232,8 +2232,21 @@ line read 3.45:1 and its node line 4.39:1; and the docked bar sat outside every 
 screen reader found it last. *Fix:* CSS only (deck names, tile labels, buttons and strips wrap
 between words, the tab bar grows with its labels, the arc wraps, the track sheet keeps its felt,
 the card's own inks on the help sheet and the strip, a card-scoped warning ink) and
-`role="region" aria-label="Next move"` on the docked bar. 0 sideways scroll at large text after;
-no word, rule or roll changed.
+`role="region" aria-label="Next move"` on the docked bar. Then, from the stranger personas: the
+ABCD event's line on the beat card (4.39:1), the wide-screen ledger's book inks on the felt (PUM's
+read 1.85:1), and two names a voice user cannot say — the header's track button was named "Plot
+track: 2 of 11…" while it shows the scope's name (now it is named by exactly what it shows, then
+the count), and *Roll this list* was named "Roll 1d10 on …". 0 sideways scroll at large text
+after; no word, rule or roll changed.
+
+**F-114 · A double tap crossed a box on a beat nobody had read.** Found by the impatient-tapper
+persona, which double-taps: on the Beat sheet, *Random prompt*'s second tap landed on *It
+mattered — cross a box*, which the beat card puts in the same place, and the track advanced. The
+book's gate (PUM p.9, p.11) is that a beat is crossed only once it has been played out and judged.
+The same tap, on the docked button, skipped a prep step unseen — the plot sheet's choice — or
+pressed the next screen's move. *Fix:* the browser counts the second tap of a double tap as click
+2; the beat card's two judgements and the docked move ignore it. A single tap, a scripted click
+and the keyboard are unaffected (click 1, or 0). Confirmed by the persona before and after.
 
 **Accepted, with reasons** (in the adapter's `ui.accept` / `ux.accept`): sheets whose content
 scrolls under their sticky action row; five type faces and fourteen sizes, each with a job; the
