@@ -100,8 +100,27 @@ function renderEntries(host, game) {
     .map((e) => [e.sceneId, e.detail]));
   const scope = store.currentScope();
   const waiting = scope && scope.lastBeat && scope.lastBeat.open ? scope.lastBeat.journalId : null;
+  // Which scene each entry belongs to. An entry the engine did not stamp with a
+  // scene — a crossed box, words written after the closure — belongs to the
+  // scene played just before it, until the next one opens: a stranger read the
+  // closure, the box and their closing words as standing outside the scene.
+  const chapterOf = new Map();
+  let cur = null;
+  for (const e of [...game.journal].reverse()) {
+    if (e.sceneId) cur = e.sceneId;
+    if (cur && e.kind !== "prep") chapterOf.set(e.id, cur);
+  }
+  // Chapters stay newest first, so the latest scene is still at the top; inside
+  // one, the entries read in the order they happened.
+  const groups = [];
+  for (const e of page) {
+    const c = chapterOf.get(e.id) || null;
+    const g = groups[groups.length - 1];
+    if (g && g.scene === c) g.items.push(e);
+    else groups.push({ scene: c, items: [e] });
+  }
+  for (const g of groups) if (g.scene) g.items.reverse();
   let lastDay = "";
-  let lastScene = null;
   let liveShown = false;
   let lastTs = "";
   // A run of the same roll, back to back, reads as one line that opens: five
@@ -110,11 +129,11 @@ function renderEntries(host, game) {
   let run = null;
   const plain = (e) => !e.note && !e.pick && !(e.attachments || []).length && e.id !== waiting;
   const runKey = (e) => `${e.kind}|${e.title}|${e.sceneId || ""}|${fmtDay(e.ts)}`;
-  const flush = () => {
+  const flush = (into) => {
     if (!run) return;
-    if (run.items.length < 3) { for (const x of run.items) add(host, x); }
+    if (run.items.length < 3) { for (const x of run.items) add(into, x); }
     else {
-      add(host, el("details", { class: "jrun" },
+      add(into, el("details", { class: "jrun" },
         el("summary", null,
           el("span", { class: "jrun-title", text: run.title }),
           el("span", { class: "jrun-n", text: `×${run.items.length}` })),
@@ -122,43 +141,43 @@ function renderEntries(host, game) {
     }
     run = null;
   };
-  for (const e of page) {
-    if (!run || !plain(e) || runKey(e) !== run.key) flush();
-    const day = fmtDay(e.ts);
+  for (const g of groups) {
+    const day = fmtDay(g.items[0].ts);
     if (day !== lastDay) {
       lastDay = day;
-      lastScene = null;
-      flush();
       add(host, el("h3", { class: "jday", text: day }));
     }
-    if (e.sceneId && e.sceneId !== lastScene) {
-      lastScene = e.sceneId;
-      const n = order.indexOf(e.sceneId) + 1;
+    let into = host;
+    if (g.scene) {
+      const n = order.indexOf(g.scene) + 1;
       // The chapter of the scene still being played leads back to it.
-      const live = !liveShown && scope && scope.openScene && scope.openScene.id === e.sceneId;
+      const live = !liveShown && scope && scope.openScene && scope.openScene.id === g.scene;
       if (live) liveShown = true;
-      flush();
-      add(host, el("div", { class: "jchapter" },
+      into = el("section", { class: "jchapter-box", "aria-label": `Scene ${n}` });
+      add(into, el("div", { class: "jchapter" },
         el("span", { class: "jchapter-n", text: `Scene ${n}` }),
-        openers.get(e.sceneId) ? el("span", { class: "jchapter-open", text: openers.get(e.sceneId) }) : null,
+        openers.get(g.scene) ? el("span", { class: "jchapter-open", text: openers.get(g.scene) }) : null,
         live ? el("button", { class: "btn small", onclick: () => go("scene", "arc") }, "Back to the scene") : null));
-    } else if (!e.sceneId) {
-      lastScene = null;
+      add(host, into);
     }
-    // The same minute twice in a row is said once.
-    const ts = fmtTime(e.ts);
-    const entry = entryEl(e, ts !== lastTs);
-    lastTs = ts;
-    // A beat still waiting to be judged leads back to its card.
-    if (waiting && e.id === waiting) {
-      add(entry, el("button", { class: "btn small", onclick: () => go("play", "track") }, "Go to the beat"));
+    lastTs = "";
+    for (const e of g.items) {
+      if (!run || !plain(e) || runKey(e) !== run.key) flush(into);
+      // The same minute twice in a row is said once.
+      const ts = fmtTime(e.ts);
+      const entry = entryEl(e, ts !== lastTs);
+      lastTs = ts;
+      // A beat still waiting to be judged leads back to its card.
+      if (waiting && e.id === waiting) {
+        add(entry, el("button", { class: "btn small", onclick: () => go("play", "track") }, "Go to the beat"));
+      }
+      if (plain(e)) {
+        if (!run) run = { key: runKey(e), title: e.title || e.kind, items: [] };
+        run.items.push(entry);
+      } else add(into, entry);
     }
-    if (plain(e)) {
-      if (!run) run = { key: runKey(e), title: e.title || e.kind, items: [] };
-      run.items.push(entry);
-    } else add(host, entry);
+    flush(into);
   }
-  flush();
   if (all.length > shown) {
     add(host, el("button", {
       class: "btn wide",

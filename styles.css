@@ -3091,3 +3091,15 @@ details.help-drawer.as-sheet .ex-foot > .btn.ghost:not(.primary):not(.danger) { 
 @media (forced-colors: active) { .gl-term { text-decoration-color: LinkText; } }
 .reg-fold summary { cursor: pointer; font: 600 .92rem system-ui, sans-serif; margin: .3rem 0 .5rem; }
 .last-time { margin: .3rem 0 .5rem; padding-left: 1.1rem; } .last-time li { margin: .2rem 0; overflow-wrap: anywhere; }
+
+/* Stranger playtest 2 — prep: the one box a suggestion leaves empty. */
+.wz-needs input { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.wz-nudge { margin: .35em 0 0; font-size: .92em; color: var(--accent-text); font-weight: 600; }
+.bias-advice { margin: .2em 0 .4em; font-size: .9em; color: var(--ink-2); }
+.so-far { margin: var(--s2) 0; }
+.so-far-list { margin: .2em 0 .5em; padding-left: 1.1em; }
+.so-far-list li { margin: .15em 0; }
+.so-far-note { font-style: italic; color: var(--ink-2); }
+.jchapter-box { display: block; }
+.dot-key { margin: -.4rem 0 .8rem; font-size: .88rem; color: var(--ink-2); text-align: center; }
+.badge-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); vertical-align: middle; }

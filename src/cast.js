@@ -88,7 +88,7 @@ export function renderCast(host) {
             ? "Someone the story has met or mentioned. Keeping them here means a prompt can bring them back later, and SUM can tell you how they behave."
             : "Somewhere the story has reached or referred to. Keeping it here means a prompt can lead back to it later.",
           notes: {
-            label: kind === "character" ? "What GUM says about them" : "What GUM says about it",
+            label: kind === "character" ? "Notes — who they are, what they want" : "Notes — what it is, what it holds",
             placeholder: kind === "character" ? "Archetype, edge, flaw…" : "Feature, purpose, worth…",
             inspire: kind === "character" ? "cast-character" : "cast-location",
           },

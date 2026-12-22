@@ -856,6 +856,22 @@ const core = await import("../src/core.js");
     if (p.event) { sawEvent = true; ok("an ABCD event rolls its own die", p.dice.length === 2); }
     if (p.node) { sawNode = true; }
   }
+  // Stranger playtest 2: a beat's line names the node once one is in it.
+  {
+    const e = store.addJournal({ kind: "beat", title: "Random prompt — x", detail: "x · Node slot empty — add, choose, or reroll" })
+      || store.activeGame().journal[0];
+    const id = (e && e.id) || store.activeGame().journal[0].id;
+    store.markBeat({ journalId: id, open: true, node: { text: "Old Tobin", empty: false } });
+    const d = store.activeGame().journal.find((x) => x.id === id).detail;
+    eq("a filled node replaces 'slot empty' on the beat's line", d, "x · Node: Old Tobin");
+    store.markBeat(null);
+  }
+  {
+    const sc = store.openScene("At the gate");
+    store.addJournal({ kind: "note", title: "mid-scene words" });
+    eq("an entry written in an open scene belongs to it", store.activeGame().journal[0].sceneId, sc.id);
+    store.closeScene();
+  }
   ok("the standard column reaches ABCD events", sawEvent);
   ok("the standard column reaches plot nodes", sawNode);
 

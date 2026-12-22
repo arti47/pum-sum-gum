@@ -78,7 +78,7 @@ export function installGlossary({ openTerm }) {
 // screen, it carries a dotted underline and opens its plain meaning. Only these
 // terms, and only in running text — never inside a button, a field, a heading
 // or the player's own writing — so no control's name changes.
-const TAP_IDS = new Set(["register", "sum-bias", "acts", "dice-notation", "strong-answer", "gm",
+const TAP_IDS = new Set(["register", "sum-bias", "acts", "dice-notation", "strong-answer", "gm", "gme",
   "plot-scope", "plot-node", "protagonist", "in-medias-res", "universe", "intervention",
   "plot-beat", "random-prompt", "modified-proposal", "session-break", "caveat", "macguffin",
   "node-slot", "pum-sum", "abcd"]);
@@ -93,7 +93,7 @@ const SKIP = "button, a, input, textarea, select, option, summary, h1, h2, h3, .
   // is out of sight: a word to tap there would be one nobody can see.
   ".ex-text, details:not([open]), " +
   // The journal is the record, not teaching: its lines and pick chips stay as written.
-  ".entry, .jentry, .entry-pick";
+  ".entry, .jentry, .entry-pick, .so-far";
 const MAX_TAPS = 8;
 
 function tapTerms(root) {

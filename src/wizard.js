@@ -214,7 +214,9 @@ function filledNote() {
     // Every die face is still shown (§1.1), one tap down: a row of table names
     // and numbers meant nothing to a first-timer reading the suggestion.
     el("details", { class: "wz-rolls" }, el("summary", { text: "Show the rolls" }), el("div", { class: "cite", text: filled.dice })),
-    filled.before ? el("button", {
+    // Undo is offered on the step the suggestion was rolled on, not carried
+    // onto the protagonists, sheet and nodes, where it read as undoing those.
+    filled.before && step === 1 ? el("button", {
       class: "btn small", onclick: () => { undoFilled(); render(); },
     }, "Undo the suggestion") : null
   );
@@ -232,12 +234,18 @@ function suggestCard() {
       const set = rollGumSet(GUM_PLOT_SEED);
       applyRoll(set.parts, "GUM's plot seed");
       render();
+      // GUM has no table of names (F-63), so the one box the suggestion leaves
+      // empty is the one Next waits on: take the player to it.
+      if (!draft.scopeName.trim()) {
+        const box = document.querySelector(".wz-needs input");
+        if (box) { box.scrollIntoView({ block: "center" }); box.focus({ preventScroll: true }); }
+      }
     },
   }, filled && filled.from === "GUM's plot seed" ? "Suggest another" : "Suggest a starting situation"));
   return card;
 }
 
-function field(label, key, { multiline = false, placeholder = "", hint = "", inspire = null } = {}) {
+function field(label, key, { multiline = false, placeholder = "", hint = "", inspire = null, nudge = "" } = {}) {
   const input = multiline ? el("textarea", { placeholder }) : el("input", { type: "text", placeholder });
   input.value = draft[key] || "";
   input.addEventListener("input", () => {
@@ -260,13 +268,16 @@ function field(label, key, { multiline = false, placeholder = "", hint = "", ins
     },
   }, "Clear");
   input.addEventListener("input", () => { clear.hidden = !input.value; });
-  return el("div", { class: `wz-field${filled && filled.fields.has(key) ? " wz-was-filled" : ""}` },
+  const nudgeEl = nudge ? el("p", { class: "wz-nudge", role: "status", text: nudge }) : null;
+  if (nudgeEl) input.addEventListener("input", () => { nudgeEl.hidden = !!input.value.trim(); });
+  return el("div", { class: `wz-field${filled && filled.fields.has(key) ? " wz-was-filled" : ""}${nudge ? " wz-needs" : ""}` },
     clear,
     el("label", { class: "field" },
       el("span", { class: "lbl", text: label }),
       input,
       hint ? el("div", { class: "hint", text: hint }) : null
     ),
+    nudgeEl,
     inspireBlock(inspire, input)
   );
 }
@@ -319,6 +330,8 @@ function stepScope(host) {
   add(card, field("Plot scope name", "scopeName", {
     placeholder: "Find out who burned the caravan",
     hint: "Two to six words. Nothing coming? Write the mission first, then lift the name out of it.",
+    nudge: filled && filled.fields.has("mission") && !draft.scopeName.trim()
+      ? "Now give it a short name — a few words lifted from the mission below. This is the one box Next waits on." : "",
   }));
   // no-inspire: the suggestion card above rolls the plot seed into this field.
   add(card, field("Mission", "mission", {

@@ -2325,3 +2325,45 @@ opens the GM entry, which says solo has no GM; the Rule of Bias has no plain adv
 scene heading sits mid-list with newest on top; a beat entry keeps "Node slot empty" after a
 character is made up; the scene card lists only the opener; the cast notes box is headed *What GUM
 says about them*; the orange book dots are never explained.
+
+## Stranger playtest 2 — the owner's choices (2026-12-22)
+
+The eight findings above, put to the owner one at a time; the recommended fix was chosen each time.
+No rule, roll, table, odds or book text changed.
+
+**F-124 · Prep step 2 left the one required box empty without saying so.** GUM has no table of
+names (F-63), so the suggestion cannot fill the storyline name — and that is the box Next waits on.
+After a suggestion the name box is marked and focused, with *Now give it a short name — a few words
+lifted from the mission below* under it until something is typed. *Undo the suggestion* now shows
+only on step 2, where it was rolled.
+
+**F-125 · "GMe" opened the Gamemaster entry.** The book's word stays as printed; it has its own
+glossary entry in the app's own words (*short for GM emulator: the machine standing in for the
+gamemaster you do not have*), and the GM entry no longer claims it. 48 terms.
+
+**F-126 · The Rule of Bias gave no advice.** One line above the three choices, the app's own: *Leave
+it on Neutral unless you expect this to go well (Favourable) or badly (Trouble).* SUM p.3 unchanged.
+
+**F-127 · The journal split a scene around its heading.** Two causes. Only rolls were stamped with
+their scene (`roller.journalRoll`); *Scene opened* and the player's own words were not, so the
+chapter heading never found its opener and words fell outside. `store.addJournal` now stamps an
+entry written while a scene is open. And entries with no scene — the closure, a crossed box, closing
+words — now belong to the scene played just before them. Each chapter is one box, its entries in the
+order they happened; the chapters stay newest first.
+
+**F-128 · A beat's line said "Node slot empty" after the node was filled.** When a node is made up,
+picked or rerolled inside a beat, `store.markBeat` rewrites that one part of the beat's line to
+*Node: …*. The roll and its dice are untouched; the snapshot of the node action precedes it, so one
+Undo takes both back. Found on the way: `markBeat(null)` would have thrown — guarded.
+
+**F-129 · The scene card showed only the opener.** *So far* lists what has happened in the open
+scene — read from the journal, newest last, six lines — with *Open the journal* (or *Read it all*
+when there is more).
+
+**F-130 · The cast notes box was headed "What GUM says about them".** Now *Notes — who they are,
+what they want* (*… what it is, what it holds* for a place). A rolled idea still carries its table's
+name in the roll block.
+
+**F-131 · The orange dots were never explained.** Each dot says what is waiting — to assistive tech
+as the button's description (its name unchanged) and on hover — and while one shows, a line under
+the decks says *An orange dot means something is waiting there: a scene is open.*

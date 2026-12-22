@@ -417,7 +417,10 @@ export function addJournal(entry) {
     dice: entry.dice || [],
     note: entry.note || "",
     scopeId: entry.scopeId || (currentScope() ? currentScope().id : null),
-    sceneId: entry.sceneId || null,
+    // An entry written while a scene is open belongs to it, as a roll's does
+    // (roller.journalRoll): "Scene opened" and the player's own words had no
+    // scene, so the journal's chapters could not hold them.
+    sceneId: entry.sceneId || (currentScope() && currentScope().openScene ? currentScope().openScene.id : null),
     linkedTo: entry.linkedTo || null,
     pick: entry.pick || null,
   };
@@ -513,6 +516,20 @@ export function markBeat(beat) {
   prefer(() => {
     const sc = currentScope();
     if (sc) sc.lastBeat = beat;
+    // The beat's own journal line names the node once one is in it, instead of
+    // still reading "slot empty" after a node was made up, picked or rerolled
+    // (stranger playtest 2). The roll and its dice are untouched; the node
+    // action that filled it is the move, and its undo snapshot precedes this.
+    const n = beat && beat.node;
+    const g = activeGame();
+    const e = g && beat && beat.journalId && g.journal.find((x) => x.id === beat.journalId);
+    if (!e || !n || n.empty || n.unavailable || !n.text) return;
+    const line = `Node: ${n.text}`;
+    const parts = String(e.detail || "").split(" · ");
+    const at = parts.findIndex((p) => p.startsWith("Node slot empty") || p.startsWith("Node: "));
+    if (at >= 0) parts[at] = line;
+    else return;
+    e.detail = parts.join(" · ");
   });
 }
 

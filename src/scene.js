@@ -110,6 +110,7 @@ function renderArc(host, scope) {
         ));
       }
     }
+    add(card, soFar(open));
     if (last && last.result.table.section === "controller") add(card, renderLast());
     // The bias is chosen before the rolls it governs, so it sits above them.
     add(card, biasRow());
@@ -290,6 +291,31 @@ const BIAS = [
   ["low", "Favourable", "Rolls twice, keeps the lower — low favours your protagonists."],
   ["high", "Trouble", "Rolls twice, keeps the higher — high brings trouble."],
 ];
+// What has happened in this scene, read from the journal — a view of the
+// record, nothing copied. The opener and interventions are drawn above, so
+// they are left out here. Newest last, so it reads down like the scene did.
+function soFar(open) {
+  const game = store.activeGame();
+  if (!game) return null;
+  const items = game.journal
+    .filter((e) => e.kind !== "scene" && e.kind !== "prep"
+      && (e.sceneId === open.id || (!e.sceneId && e.ts >= open.openedAt)))
+    .slice(0, 6).reverse();
+  if (!items.length) return null;
+  const more = game.journal.filter((e) => e.sceneId === open.id).length > items.length + 1 + open.interventions.length;
+  const box = el("div", { class: "so-far", "data-bot": "scene-so-far" });
+  add(box, el("h3", { text: "So far" }));
+  const ul = el("ul", { class: "so-far-list" });
+  for (const e of items) {
+    add(ul, el("li", null,
+      el("span", { text: e.title || e.kind }),
+      e.note ? el("span", { class: "so-far-note", text: ` — ${e.note}` }) : null));
+  }
+  add(box, ul);
+  add(box, el("button", { class: "btn small", onclick: () => go("journal", "entries") }, more ? "Read it all" : "Open the journal"));
+  return box;
+}
+
 function biasRow() {
   const wrap = el("div", { class: "bias-row" });
   add(wrap, el("div", { class: "bias-head" },
@@ -304,6 +330,8 @@ function biasRow() {
       onclick: () => { bias = id; render(); },
     }, label));
   }
+  // The app's own advice, not SUM's: a first-timer could not tell whether to touch it.
+  add(wrap, el("p", { class: "bias-advice", text: "Leave it on Neutral unless you expect this to go well (Favourable) or badly (Trouble)." }));
   add(wrap, row);
   add(wrap, el("p", { class: "cite", text: BIAS.find(([id]) => id === bias)[2] }));
   return wrap;

@@ -23,9 +23,15 @@ export const GLOSSARY = [
   },
   {
     id: "gm", group: "If this is your first solo game", term: "Gamemaster (GM)",
-    aka: ["gamemaster", "game master", "referee", "gme"], page: "PUM p.2",
+    aka: ["gamemaster", "game master", "referee"], page: "PUM p.2",
     body: "In a group game, the person who describes the world, plays everyone the heroes meet, and decides what happens next. In solo play there isn't one.",
     more: "The oracles and plot beats do the GM's job of surprising you. They do not do the GM's job of judging whether you succeeded — that is still yours.",
+  },
+  {
+    id: "gme", group: "If this is your first solo game", term: "GMe",
+    aka: ["gm emulator", "game master emulator"], page: "SUM p.4 · the app's own words",
+    body: "Short for GM emulator: the machine standing in for the gamemaster you do not have. When a SUM line says \"the GMe asks you to…\", read it as \"the machine asks you to…\".",
+    more: "It is the books' word, kept as printed. It surprises you the way a GM would, and never judges whether you succeeded — that is still yours.",
   },
   {
     id: "dice-notation", group: "If this is your first solo game", term: "d10, d20, d100",

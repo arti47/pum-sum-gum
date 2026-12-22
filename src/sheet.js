@@ -105,6 +105,7 @@ function renderTrack(host, scope) {
   add(host, now);
 
   add(host, tableTiles(scope));
+  add(host, dotKey(scope));
   add(host, handFan(game));
   add(host, drawerChips(scope));
 
@@ -230,19 +231,32 @@ function tableTiles(scope) {
   const nav = el("nav", { class: "table-tiles", "aria-label": "The machines" });
   const RULE = { ask: "yes-no", beat: "beat-kinds", scene: "scene-arc" };
   // Press and hold a machine to read its rule.
-  const tile = (key, label, book, onclick, badge = false) => el("button", {
+  // A badge says what is waiting, to the eye on hover and to assistive tech as
+  // the button's description — its name stays the one the button shows.
+  const tile = (key, label, book, onclick, badge = "") => el("button", {
     class: `tile tile-${key}`, onclick, "aria-label": `${label} — ${book}`, "data-rule": RULE[key], "data-bot": `machine-${key}`,
+    "aria-description": badge || null,
   },
     el("span", { class: "tile-art", "aria-hidden": "true" }),
     el("span", { class: "tile-label", text: label }),
     el("span", { class: "tile-book", "data-book": book.split(" · ")[0].toLowerCase() },
       el("b", { text: book.split(" · ")[0] }), el("span", { text: book.split(" · ")[1] || "" })),
-    badge ? el("span", { class: "badge", "aria-hidden": "true" }) : null
+    badge ? el("span", { class: "badge", "aria-hidden": "true", title: badge }) : null
   );
   add(nav, tile("ask", "Ask", "PUM · a question", () => go("oracles", "yesno")));
-  add(nav, tile("beat", "Beat", "PUM · the plot", () => openBeatSheet(scope), !!openBeat));
-  add(nav, tile("scene", "Scene", "SUM · this scene", () => go("scene", "arc"), !!scope.openScene));
+  add(nav, tile("beat", "Beat", "PUM · the plot", () => openBeatSheet(scope), openBeat ? "A beat is waiting to be judged" : ""));
+  add(nav, tile("scene", "Scene", "SUM · this scene", () => go("scene", "arc"), scope.openScene ? "A scene is open" : ""));
   return nav;
+}
+
+// The app's own key to its marks: a stranger never learned what the dot meant.
+function dotKey(scope) {
+  if (!openBeat && !scope.openScene) return null;
+  return el("p", { class: "dot-key" },
+    el("span", { class: "badge-key", "aria-hidden": "true" }),
+    openBeat && scope.openScene ? " An orange dot means something is waiting there: a scene is open, and a beat waits to be judged."
+      : openBeat ? " An orange dot means something is waiting there: a beat waits to be judged."
+      : " An orange dot means something is waiting there: a scene is open.");
 }
 
 // The beat's two calls, in a sheet of their own — or, with a beat already on the
@@ -1048,7 +1062,7 @@ function unprintedListBlock(scope, wrap, n, cat, beat) {
       label: "Name",
       hint: "Whoever the moment asks for. They are kept in the cast so you can reach for them again.",
       notes: {
-        label: "What GUM says about them",
+        label: kind === "location" ? "Notes — what it is, what it holds" : "Notes — who they are, what they want",
         inspire: n.categoryId,
       },
       onSubmit: (v, notes) => { if (v) keep(v, notes); },

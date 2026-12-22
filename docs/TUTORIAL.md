@@ -794,7 +794,7 @@ Functions this scenario used: Customized sheet · pre-drawn track, sections adde
 Journal
 
 - Entries — fifteen filters (five in simple view, with Show everything), Write an entry (pinned), Session break, Show N more of M.
-- Entries read as a storybook in chapters: each scene opens a chapter — Scene N and how it opened — with Back to the scene on the one still being played; a beat still waiting to be judged carries Go to the beat. Your own words are set in a hand; the machine's rolls sit small, their dice stamped in the margin.
+- Entries read as a storybook in chapters: each scene is one chapter — Scene N and how it opened — holding everything from its opening to the next, read in the order it happened (the chapters themselves newest first), with Back to the scene on the one still being played; a beat still waiting to be judged carries Go to the beat. Your own words are set in a hand; the machine's rolls sit small, their dice stamped in the margin.
 - Per entry, behind Edit (the ⋯ at its corner): Add note / Edit note · Delete.
 - A bias Yes/No you have not picked yet shows its two answers as chips on its entry — tap one to settle it. An oracle roll that threw the disruption die records that d10 among its dice.
 
@@ -849,6 +849,7 @@ Forge (hidden when GUM is off)
 - Suggest a starting situation (prep step 2) → rolls GUM's plot seed into Mission, Starting point and Game notes, without leaving prep. Pressed again it reads Suggest another and replaces the last suggestion, as long as you have not edited it; Undo the suggestion puts the fields back as they were; and any prep field with text in it carries Clear beside its label.
 - Name your protagonist — asked after 'Add as a protagonist', so the rolled text becomes the notes and you supply the name.
 - The coach card in the middle of the Table — a heading saying where you are, a sentence of what is true, Show me the steps; on the Table its button is the floating one. Its button is whichever of these the moment calls for: Prepare a game · Write the starting point · Open a scene · Open the next scene · Back to the scene · Go to the beat · Call the beat that ends it · Write how it ended · Start the next plot sheet.
+- An orange dot on the Table tab or on a deck means something is waiting there — a scene open, a beat to judge — and the Table says so under the decks. An open scene's card lists So far: what has happened in it, with Open the journal.
 - Coming back after a while, the coach card opens with Last time: the newest three things in this storyline, your own words first, and Read it all to open the journal.
 - Book words a first-timer may not know carry a dotted underline the first time they appear on a screen: tap one for its plain meaning, with Open the glossary for the full entry.
 - Beside it, at some stages only: Ask an oracle · Call a plot beat · Write it down · Read the whole story.

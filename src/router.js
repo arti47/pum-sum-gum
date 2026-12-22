@@ -106,8 +106,12 @@ export function renderTabs() {
       el("span", { class: "ti", "aria-hidden": "true", "data-tab": t.id, text: t.icon }),
       el("span", { text: t.label })
     );
-    const badge = t.id === "play" && (live.sceneOpen || live.beatOpen || live.resolved);
-    if (badge) add(btn, el("span", { class: "badge", "aria-hidden": "true" }));
+    const badge = t.id === "play" && (live.beatOpen ? "A beat is waiting to be judged"
+      : live.sceneOpen ? "A scene is open" : live.resolved ? "This storyline is complete" : "");
+    if (badge) {
+      btn.setAttribute("aria-description", badge);
+      add(btn, el("span", { class: "badge", "aria-hidden": "true", title: badge }));
+    }
     add(bar, btn);
   }
 }
