@@ -46,6 +46,11 @@ for (let i = 0; i < 220; i++) {
     fill(document);
     const b = [...document.querySelectorAll("#action-bar .btn.primary")].find(vis)
       || [...document.querySelectorAll("#screen .btn.primary")].find(vis);
+    // The one place the app deliberately offers no orange: judging a beat is
+    // the player's call (PUM p.9, p.11), so its two answers weigh the same
+    // (comprehension test, 2026-12-25). The stranger judges it as mattering.
+    const judge = !b && [...document.querySelectorAll("#screen .beat-answer .judge-btn")].find(vis);
+    if (judge) { const t = judge.textContent.trim(); judge.click(); return { where, pressed: t + " (the player's judgement)" }; }
     if (!b) return { where, stall: "no enabled orange button on this screen" };
     const t = b.textContent.trim(); b.click();
     return { where, pressed: t };

@@ -3103,3 +3103,21 @@ details.help-drawer.as-sheet .ex-foot > .btn.ghost:not(.primary):not(.danger) { 
 .jchapter-box { display: block; }
 .dot-key { margin: -.4rem 0 .8rem; font-size: .88rem; color: var(--ink-2); text-align: center; }
 .badge-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+
+/* --- Comprehension fixes (2026-12-25) ------------------------------------ */
+/* The beat's two answers weigh the same: neither is the screen's orange call. */
+.beat-answer > .judge-btn { font-weight: 600; }
+/* Where a Forge result goes, said above the results. */
+.keep-top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: .2rem 0 .6rem; }
+.keep-top p { margin: 0; flex: 1 1 14rem; }
+/* What to do with an answer, said once under it. */
+.result-playon { margin: .45rem 0 0; font-size: .9rem; color: var(--ink-2); font-style: italic; }
+/* The help sheet's own way out. */
+.help-close { float: right; margin: .2rem 0 .4rem .6rem; }
+/* The chosen plot sheet says so at its top. */
+.sheet-chosen { margin: 0 0 .3rem; font-weight: 700; color: var(--accent-text); }
+.wz-optional { margin: .2rem 0 .8rem; font-size: .92rem; color: var(--ink-2); }
+/* The ending, first in the journal. */
+.ending-top { border-left: 4px solid var(--gum, var(--accent)); }
+.ending-top .ending-text { white-space: pre-wrap; margin: .2rem 0 0; font-family: var(--serif, serif); }
+.play-steps li.lead .btn { margin-top: .4rem; }

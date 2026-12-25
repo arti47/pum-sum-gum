@@ -6,14 +6,15 @@ import { explain, actionBar, resultCard, toast, modal, promptModal, emptyState, 
 import * as store from "./store.js";
 import { rollSum, journalRoll, diceText } from "./roller.js";
 import { sumTable } from "./rules.js";
+import { isEnded, isResolved } from "./derived.js";
 import { keepCard, openBeatSheet, beatInScene } from "./sheet.js";
 import { sectionNav, render, go } from "./router.js";
 import { openRule } from "./screens.js";
 import { SUM_TABLES, SUM_SECTIONS, BIAS_NOTE } from "../data-sum.js";
-import { SCENE_PLAY_STEPS } from "../data-guidance.js";
+import { SCENE_PLAY_STEPS, PLAY_ON } from "../data-guidance.js";
 import { writeEntryDialog } from "./journal.js";
 import { registerClearer } from "./viewstate.js";
-import { coachStrip, nextMove, tableBack } from "./coach.js";
+import { coachStrip, nextMove, tableBack, endingDialog } from "./coach.js";
 
 let last = null;      // the last SUM roll, held so re-render never re-rolls it
 let bias = "none";    // none | low | high — the Rule of Bias, declared before rolling
@@ -133,7 +134,10 @@ function renderArc(host, scope) {
     const ol = el("ol", { class: "play-steps" });
     for (const st of SCENE_PLAY_STEPS) {
       const m = st.move && moves[st.move];
-      if (!m) { add(ol, el("li", { class: "lead" }, el("span", { text: st.when }))); continue; }
+      // The narrating step has no roll, but it can keep a line: a beginner
+      // looked for somewhere to write the two sentences (comprehension test).
+      if (!m) { add(ol, el("li", { class: "lead" }, el("span", { text: st.when }), " ",
+        el("button", { class: "btn small", onclick: () => { go("journal", "entries"); writeEntryDialog(); } }, "Write it down"))); continue; }
       add(ol, el("li", { class: "tile", "data-move": st.move },
         el("button", { class: "play-tile", onclick: m[1] },
           el("span", { class: "when", text: st.when }),
@@ -241,7 +245,15 @@ function closeSceneFlow(open) {
         )
       )
     ),
-    actions: [
+    // Once the storyline is finished nothing more is due in it: the next move is
+    // to read it back or start the next one, not another scene (comprehension
+    // test, 2026-12-25 — closing the last scene offered "Open the next scene").
+    actions: storyOver() ? [
+      ...(endingWritten() ? [] : [{ label: "Write how it ended", primary: true, onClick: () => endingDialog(store.activeGame(), store.currentScope()) }]),
+      { label: "Start the next storyline", primary: endingWritten(), onClick: () => go("more", "home") },
+      { label: "Read the story", onClick: () => go("journal", "entries") },
+      { label: "Stay here", onClick: () => render() },
+    ] : [
       { label: "Open the next scene", primary: true, onClick: () => render() },
       { label: "Back to the plot sheet", onClick: () => go("play", "track") },
       // The closure summary says two journal entries were written, and until now
@@ -259,6 +271,17 @@ function closeSceneFlow(open) {
       },
     ],
   });
+}
+
+function endingWritten() {
+  const g = store.activeGame(), sc = store.currentScope();
+  return !!(g && sc && g.journal.some((e) => e.kind === "ending" && e.scopeId === sc.id));
+}
+
+// A storyline is over when its track is full or the player has ended it.
+function storyOver() {
+  const sc = store.currentScope();
+  return !!sc && (isEnded(sc) || isResolved(sc));
 }
 
 // Closing writes the scene away and records it; both belong to one undo.
@@ -345,7 +368,11 @@ function renderLast() {
     onKeep: keepCard(last.entryId),
     kind: `${result.table.name} · d${result.table.die}${result.bias !== "none" ? " · bias " + result.bias : ""}`,
     answer: result.answer,
-    second: result.table.lead,
+    // SUM prints each table's opening words once ("An area that...") and every
+    // row continues them. Shown bare under the answer they read as text that
+    // broke off (comprehension test, 2026-12-25), so they are labelled.
+    second: result.table.lead ? `Every answer on this table follows: “${result.table.lead.replace(/\.\.\.$/, "…")}”` : null,
+    playOn: PLAY_ON,
     dice: result.dice,
     actions: [
       {

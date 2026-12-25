@@ -201,11 +201,13 @@ export const WHICH_MACHINE = {
 export const BEAT_STEPS = [
   "Read it. Decide what it means in your story — a vague line is doing its job; you supply the specifics.",
   "Play it out. Say what happens now that this is true.",
-  "Did it change where the story is going?",
+  "After you have played it out: did it change where the story is going?",
 ];
 
 // Under the track. {n} is the track's length.
 export const TRACK_CAPTION = "Each box is one beat that mattered. Cross all {n} and this storyline ends.";
+// Once a box is crossed: what the ✕ means (the app's own words).
+export const TRACK_KEY = "✕ marks a beat that mattered — the boxes fill in on their own when you judge a beat.";
 
 // The loop that joins the two, drawn as stations beside the track.
 export const TRACK_LOOP = [
@@ -220,7 +222,7 @@ export const TRACK_LOOP = [
 // PUM p.5's loop as it plays inside one SUM scene. The first is the game and
 // needs no button; each of the rest says when, and carries the button.
 export const SCENE_PLAY_STEPS = [
-  { when: "Narrate. Say what your character does, two sentences at a time. Most of the game is this — no roll needed." },
+  { when: "Narrate. Say what your character does, two sentences at a time — out loud or in your head; nothing to type. Most of the game is this — no roll needed. To keep a line, press Write it down." },
   { when: "Not sure of a fact?", move: "oracle" },
   { when: "Stuck, or the story drifting?", move: "beat" },
   { when: "Need detail — what is here, how the fight goes, how someone reacts?", move: "table" },
@@ -417,3 +419,15 @@ export const PREP_ASKS = [
   "What might this story reach for? Jot a few things down.",
 ];
 
+
+// --- Under an answer: what to do with it (the app's own words) -------------
+// The comprehension test (2026-12-25): after an answer nobody knew whether
+// Keep in hand, Dismiss or a beat chip was required.
+export const PLAY_ON = "Take this as true and play on — the buttons below are optional.";
+// What a weak or strong answer adds (the app's own reading, not the book's).
+export const ANSWER_NOTES = {
+  "Weak yes": "Still a yes — just less sure, or with a catch.",
+  "Weak no": "Still a no — just less firmly, or not entirely.",
+  "Strong yes": "Yes, and more than you hoped.",
+  "Strong no": "No, and more firmly than you feared.",
+};

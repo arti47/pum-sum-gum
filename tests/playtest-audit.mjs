@@ -286,11 +286,11 @@ for (const seed of seeds) {
   await page.evaluate(async () => (await import("./src/router.js")).go("play", "track"));
   await page.waitForTimeout(70);
   await step("open the track's options", "^Track options$", { optional: true });
-  await step("end the scope", "End this scope");
-  // The confirm dialog's button is "End the scope" — not the card's own label,
+  await step("end the scope", "End this storyline");
+  // The confirm dialog's button is "End the storyline" — not the card's own label,
   // which is the trap the playtester brief warns about: matching the opener's
   // words inside the dialog it opened presses nothing and reads as success.
-  if (!(await step("confirm the ending", "^End the scope$"))) {
+  if (!(await step("confirm the ending", "^End the storyline$"))) {
     await escapeDialog("confirming the end of the scope");
   }
 

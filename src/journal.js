@@ -71,6 +71,17 @@ function renderEntries(host, game) {
   add(host, row);
   keepCurrentInView(row);
 
+  // How this storyline ended, first: a reader looking for the ending found it
+  // inside a scene chapter (comprehension test, 2026-12-25). A view of the
+  // record — the entry itself stays where it was written.
+  const sc = store.currentScope();
+  const ending = sc && filter === "all" && game.journal.find((e) => e.kind === "ending" && e.scopeId === sc.id);
+  if (ending) {
+    add(host, el("div", { class: "card ending-top" },
+      el("div", { class: "card-head" }, el("h3", { text: "How it ended" })),
+      el("p", { class: "ending-text", text: ending.detail || ending.note || ending.title })));
+  }
+
   const all = game.journal.filter((e) => filter === "all"
     || e.kind === filter
     || (filter === "oracle" && ["oracle", "granular"].includes(e.kind)));

@@ -373,8 +373,14 @@ export function openHelp() {
   // bar included — can sit over it; put back where it was when it closes.
   const home = drawer.parentNode, before = drawer.nextSibling;
   document.body.append(drawer);
+  // A visible way out: neither beginner could see that a tap above the sheet
+  // or a drag closes it (comprehension test, 2026-12-25).
+  const close = el("button", { class: "btn small help-close", onclick: () => { drawer.open = false; settle(); } }, "Close help");
+  const sum = drawer.querySelector("summary");
+  if (sum) sum.after(close); else drawer.prepend(close);
   const settle = () => {
     if (drawer.open) return;
+    close.remove();
     drawer.removeEventListener("toggle", settle);
     drawer.classList.remove("as-sheet");
     document.body.classList.remove("help-up");

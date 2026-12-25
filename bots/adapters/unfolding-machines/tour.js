@@ -211,7 +211,7 @@ chapter("4 · The Table", "The play surface, and the ways round it.", async (ctx
   }, { story: "The drawer is a form: every list, every slot. Save writes them all as one undo." });
   await S(ctx, p, "Cast drawer", async () => { await F.press(ctx, p, "Cast", { ...PAGE, sel: ".drawer-chip" }); }, { story: "Protagonists and cast, each a row that opens its own editor." });
   await F.closeModals(ctx);
-  await S(ctx, p, "This scope", async () => { await F.press(ctx, p, "This scope", { ...PAGE, sel: "summary" }); }, { story: "This scope holds the mission, the starting point and the game notes the plot seed wrote — all editable from the Table." });
+  await S(ctx, p, "This storyline", async () => { await F.press(ctx, p, "This storyline", { ...PAGE, sel: "summary" }); }, { story: "This scope holds the mission, the starting point and the game notes the plot seed wrote — all editable from the Table." });
   await F.closeModals(ctx);
 });
 
@@ -358,7 +358,7 @@ chapter("11 · The track: timed beats, advancing, ending", "The rest of the Stan
   const t = await ctx.screen.read("track");
   await verify(ctx, p, "track-threshold", t && t.resolved === "1" ? [] : [`After filling, the track shows ${t && t.crossed}/${t && t.total} and not resolved`]);
   await verify(ctx, p, "track-cross", []);
-  await S(ctx, p, "The scope has resolved", async () => {}, { rules: ["track-threshold"], story: "Eleven boxes crossed: the plot scope has resolved (PUM p. 7). The track is sealed." });
+  await S(ctx, p, "The storyline has resolved", async () => {}, { rules: ["track-threshold"], story: "Eleven boxes crossed: the plot scope has resolved (PUM p. 7). The track is sealed." });
   await S(ctx, p, "Write how it ended", async () => { await F.press(ctx, p, "Write how it ended", { page: true, sel: "#action-bar button, #screen button", soft: true }); await F.fill(ctx, "", "The bell rang again at the festival; the guild paid for its silence."); await submit(ctx, p); }, { story: "The ending questions the books do not ask, answered in the player's words — the last page of the storyline." });
   await F.closeModals(ctx);
 });
@@ -422,11 +422,11 @@ chapter("14 · Storyline four: Sandbox", "The Sandbox sheet has no track at all:
   const t = await ctx.screen.read("track");
   await verify(ctx, p, "sheet-tracks", t && +t.total === 0 ? [] : [`Sandbox shows ${t && t.total} boxes; PUM p. 22 prints none`]);
   await S(ctx, p, "A beat with no track: Played it", async () => { await beat(ctx, p, "Modified proposal"); await F.press(ctx, p, "Played it", { ...PAGE, soft: true }); }, { roll: true, rules: ["proposal-d10"], story: "With no track a beat is played and noted; nothing is crossed." });
-  await S(ctx, p, "End this scope", async () => { await F.press(ctx, p, "End this scope", { ...PAGE, soft: true }); await F.press(ctx, p, "End the scope", { soft: true }); }, { rules: ["scope-end-choice"], story: "The only way a trackless storyline ends: the player says so." });
+  await S(ctx, p, "End this storyline", async () => { await F.press(ctx, p, "End this storyline", { ...PAGE, soft: true }); await F.press(ctx, p, "End the storyline", { soft: true }); }, { rules: ["scope-end-choice"], story: "The only way a trackless storyline ends: the player says so." });
   await F.press(ctx, p, "Stay here", { soft: true }); await F.closeModals(ctx);
   const t2 = await ctx.screen.read("track");
   await verify(ctx, p, "scope-end-choice", t2 && t2.ended === "1" ? [] : ["Ending a trackless scope did not mark it ended"]);
-  await S(ctx, p, "Reopen it, and end it again", async () => { await F.closeModals(ctx); await F.press(ctx, p, "Track options", { ...PAGE, sel: "summary", soft: true }); await F.press(ctx, p, "Reopen this scope", { ...PAGE, soft: true }); await F.press(ctx, p, "End this scope", { ...PAGE, soft: true }); await F.press(ctx, p, "End the scope", { soft: true }); await F.press(ctx, p, "Stay here", { soft: true }); }, { story: "An ended scope can be reopened." });
+  await S(ctx, p, "Reopen it, and end it again", async () => { await F.closeModals(ctx); await F.press(ctx, p, "Track options", { ...PAGE, sel: "summary", soft: true }); await F.press(ctx, p, "Reopen this storyline", { ...PAGE, soft: true }); await F.press(ctx, p, "End this storyline", { ...PAGE, soft: true }); await F.press(ctx, p, "End the storyline", { soft: true }); await F.press(ctx, p, "Stay here", { soft: true }); }, { story: "An ended scope can be reopened." });
   await S(ctx, p, "Write how it ended", async () => { await F.press(ctx, p, "Write how it ended", { page: true, sel: "#action-bar button, #screen button", soft: true }); await F.fill(ctx, "", "The town keeps its bells, and its secrets."); await submit(ctx, p); });
   await F.closeModals(ctx);
 });

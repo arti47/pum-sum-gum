@@ -17,7 +17,7 @@ import { sectionNav, go, render } from "./router.js";
 import { openRule, editScope, editGame } from "./screens.js";
 import { openCast, editProtagonist } from "./cast.js";
 import { NODE_CATEGORIES, PROMPT_NOTES, TRACK_SECTION_NOTES } from "../data-pum-plot.js";
-import { BEAT_TRIGGERS, FIRST_BEAT_COACH, BEAT_STEPS, TRACK_CAPTION, TRACK_LOOP } from "../data-guidance.js";
+import { BEAT_TRIGGERS, FIRST_BEAT_COACH, BEAT_STEPS, TRACK_CAPTION, TRACK_KEY, TRACK_LOOP } from "../data-guidance.js";
 import { coachCard, nextMove, endingDialog } from "./coach.js";
 import { registerClearer } from "./viewstate.js";
 import { cue } from "./feel.js";
@@ -130,7 +130,7 @@ function renderTrack(host, scope) {
     // The scope's own words — content, not teaching — so it is not a note and
     // stays on the table rather than going to the help. Everything prep wrote
     // can be changed from here.
-    const d = el("details", { class: "scope-fold" }, el("summary", null, "This scope"));
+    const d = el("details", { class: "scope-fold" }, el("summary", null, "This storyline"));
     const body = el("div", { class: "body" });
     if (scope.mission) add(body, el("p", null, el("strong", { text: "Mission. " }), scope.mission));
     if (scope.startingPoint) add(body, el("p", null, el("strong", { text: "Starting point. " }), scope.startingPoint));
@@ -471,16 +471,19 @@ function trackCard(scope) {
   // Said until the first box is crossed; after that the track has taught it.
   if (!isEnded(scope) && done === 0) {
     add(card, el("p", { class: "track-caption", text: TRACK_CAPTION.replace("{n}", String(total)) }));
+  } else if (!isEnded(scope) && done > 0) {
+    // A red ✕ read as an error or a delete button (comprehension test,
+    // 2026-12-25); it is how a paper plot sheet crosses a box.
+    add(card, el("p", { class: "track-caption", text: TRACK_KEY }));
   }
 
   if (isEnded(scope)) {
     add(card, el("p", { class: "muted" },
-      el("strong", { text: isResolved(scope) ? "This scope has resolved. " : "This scope is finished. " }),
+      el("strong", { text: isResolved(scope) ? "This storyline has resolved. " : "This storyline is finished. " }),
       isResolved(scope)
         ? "The track is full — bring the thread to its end, then start a new plot sheet for what comes next."
         : "You called it, with boxes still empty. That is yours to call — start a new plot sheet, or reopen this one."
     ));
-    add(card, el("button", { class: "btn wide", onclick: () => go("more", "home") }, "Start another plot sheet"));
   }
 
   // The track's own permissions are used now and then, not every beat, so they
@@ -500,7 +503,9 @@ function trackCard(scope) {
     add(row, el("button", { class: "btn small", onclick: () => customizeDialog(scope) }, "Customize"));
   }
   add(opts, row);
-  if (isEnded(scope)) { add(card, row); add(card, endScopeRow(scope)); return card; }
+  // A finished storyline offers what finishing leaves (reopen, or end it by
+  // hand); advancing and stepping back fold away under Track options.
+  if (isEnded(scope)) { add(card, endScopeRow(scope)); add(card, opts); return card; }
   add(opts, endScopeRow(scope));
   add(card, opts);
   return card;
@@ -545,7 +550,7 @@ function endScopeRow(scope) {
         toast("Reopened — play on.", { undo: true });
         render();
       }),
-    }, "Reopen this scope"));
+    }, "Reopen this storyline"));
     return row;
   }
   add(row, el("button", {
@@ -553,9 +558,9 @@ function endScopeRow(scope) {
     onclick: () => confirmModal({
       title: `End "${scope.name}"?`,
       message: hasTrack(scope)
-        ? `The track stands at ${crossed(scope)}/${trackLength(scope)}. PUM lets you end a scope whenever you judge the thread told — the empty boxes are not a debt. Nothing is deleted, and you can reopen it.`
+        ? `The track stands at ${crossed(scope)}/${trackLength(scope)}. PUM lets you end a storyline (a plot scope) whenever you judge the thread told — the empty boxes are not a debt. Nothing is deleted, and you can reopen it.`
         : "This sheet has no track, so this is how it finishes: when you say the story is told. Nothing is deleted, and you can reopen it.",
-      confirmLabel: "End the scope",
+      confirmLabel: "End the storyline",
       onConfirm: () => store.transact("End the plot scope", () => {
         store.setScopeClosed(true);
         store.addJournal({
@@ -565,17 +570,24 @@ function endScopeRow(scope) {
             : `${scope.name} — called finished`,
         });
         announce("Plot scope ended.");
+        // Ending by hand offers the ending first, as a full track does: the
+        // careful beginner had to press Stay here and hunt for it
+        // (comprehension test, 2026-12-25).
+        const written = ((store.activeGame() || {}).journal || []).some((e) => e.kind === "ending" && e.scopeId === scope.id);
         modal({
-          title: "The scope is finished",
-          body: el("p", { text: "That thread is told. Start a new plot sheet for whatever comes next — this one stays in the library as a record." }),
+          title: "The storyline is finished",
+          body: el("p", { text: written
+            ? "That thread is told. Start a new plot sheet for whatever comes next — this one stays in the library as a record."
+            : "That thread is told. Write how it ended in a few lines; then start a new plot sheet for whatever comes next — this one stays in the library as a record." }),
           actions: [
-            { label: "Start another plot sheet", primary: true, onClick: () => go("more", "home") },
+            ...(written ? [] : [{ label: "Write how it ended", primary: true, onClick: () => endingDialog(store.activeGame(), store.currentScope()) }]),
+            { label: "Start another plot sheet", primary: written, onClick: () => go("more", "home") },
             { label: "Stay here", onClick: () => render() },
           ],
         });
       }),
     }),
-  }, "End this scope"));
+  }, "End this storyline"));
   return row;
 }
 
@@ -790,7 +802,7 @@ function reportAdvance(out, title) {
     store.addJournal({ kind: "timed", title: "Timed plot beat", detail: out.mark });
   } else if (out.resolved) {
     modal({
-      title: "The scope has resolved",
+      title: "The storyline has resolved",
       body: el("p", { text: "The track is full. Bring this thread to its end — then start a new plot sheet for whatever comes next." }),
       // Ending first, next sheet after: the primary used to skip the ending
       // and go straight to a new plot sheet, so the storyline just stopped.
@@ -900,22 +912,25 @@ function beatCard(scope) {
   // found by the play bots' impatient tapper). The browser counts that second
   // tap as click 2; a judgement is never a double tap, so it is ignored.
   const tooSoon = (e) => !!(e && e.detail > 1);
+  // The two answers carry equal weight: an orange "It mattered" was pressed
+  // before the beat was played out — the colour skipped the judgement the
+  // book leaves to the player (comprehension test, 2026-12-25).
   if (hasTrack(scope) && !isEnded(scope)) {
     add(answer, el("button", {
-      class: "btn primary",
+      class: "btn judge-btn",
       onclick: (e) => !tooSoon(e) && store.transact("Confirm beat", () => {
         const out = store.confirmBeat({ label: b.text });
         openBeat = null;
-        store.markBeat({ key: b.key, text: b.text, open: false });
+        store.markBeat({ key: b.key, text: b.text, open: false, journalId: b.journalId, node: b.node });
         reportAdvance(out, `Beat confirmed — ${b.text}`);
       }),
     }, "It mattered — cross a box"));
   }
   add(answer, el("button", {
-    class: "btn",
+    class: "btn judge-btn",
     onclick: (e) => !tooSoon(e) && store.transact("Beat played, track unchanged", () => {
       openBeat = null;
-      store.markBeat({ key: b.key, text: b.text, open: false });
+      store.markBeat({ key: b.key, text: b.text, open: false, journalId: b.journalId, node: b.node });
       store.addJournal({
         kind: "beat", title: "Beat played, track unchanged", detail: b.text, linkedTo: b.journalId,
       });
@@ -992,12 +1007,14 @@ function nodeBlock(scope, beat) {
   if (!n.empty) {
     add(wrap, el("div", null, el("strong", { text: n.text })));
     if (n.chosen) add(wrap, el("div", { class: "cite", text: "Chosen deliberately — no die rolled" }));
-    else add(wrap, el("div", { class: "cite", text: `Rolled ${n.rolls[n.rolls.length - 1]} → slot ${n.slot + 1}${n.forced ? " (left to destiny)" : ""}` }));
+    else add(wrap, el("div", { class: "cite", text: `The second die (${n.rolls[n.rolls.length - 1]}) picked entry ${n.slot + 1} in this list${n.forced ? " — left to destiny" : ""}` }));
     return wrap;
   }
 
-  add(wrap, el("div", { text: "Add new, choose, or reroll." }));
-  add(wrap, el("div", { class: "cite", text: `Rolled ${n.rolls[n.rolls.length - 1]} → empty slot ${n.slot + 1}` }));
+  // Which die did what, and what an empty entry means, in words (comprehension
+  // test, 2026-12-25): "Rolled 10 → empty slot 5" read as an error.
+  add(wrap, el("div", { text: `Entry ${n.slot + 1} of this list is empty. Write one, pick one you have, or roll again.` }));
+  add(wrap, el("div", { class: "cite", text: `The first die picked the prompt; the second (${n.rolls[n.rolls.length - 1]}) picked entry ${n.slot + 1} in this list` }));
   const row = el("div", { class: "btn-row" });
   add(row, el("button", {
     class: "btn small",
@@ -1026,6 +1043,7 @@ function nodeBlock(scope, beat) {
     },
   }, "Leave it to destiny"));
   add(wrap, row);
+  add(wrap, el("div", { class: "cite", text: "Leave it to destiny rolls again and again until an entry you have written comes up." }));
   return wrap;
 }
 

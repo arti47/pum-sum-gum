@@ -27,7 +27,9 @@ const SLOTS_AT_FIRST = 3;
 let visible = {};
 
 const STEPS = [
-  { n: 1, name: "Universe", legend: "Pick a universe and gather inspiration" },
+  // The app's own short form of PUM p.3's first step: both beginners looked
+  // for a universe to pick and found only a name box (comprehension test).
+  { n: 1, name: "Universe", legend: "Name your game" },
   { n: 2, name: "Scope", legend: "Draft a plot scope and mission" },
   { n: 3, name: "Protagonists", legend: "Create your main protagonists" },
   { n: 4, name: "Sheet", legend: "Pick a plot sheet" },
@@ -355,7 +357,7 @@ function stepScope(host) {
   add(body, field("Game notes", "gameNotes", {
     multiline: true,
     placeholder: "Who wants what, what could go wrong, who stands in the way…",
-    hint: "Background to keep beside the plot sheet. You will find it under This scope on the Play tab.",
+    hint: "Background to keep beside the plot sheet. You will find it under This storyline on the Play tab.",
   }));
   add(more, body);
   add(card, more);
@@ -421,6 +423,9 @@ function stepSheet(host) {
       el("span", { class: "pill" + (chosen ? " on" : ""), text: sheet.track.length ? `${trackTotal(sheet.track)} boxes` : "no track" }),
       el("span", { class: "cite", text: `p.${sheet.page}` })
     ));
+    // Chosen is said at the top, where it is seen: the picked card looked the
+    // same as any other until "Chosen" at its foot (comprehension test).
+    if (chosen) add(card, el("p", { class: "sheet-chosen", text: sheet.id === "standard" ? "✓ Chosen — good for a first game" : "✓ Chosen" }));
     add(card, el("p", { class: "muted", text: sheet.tagline }));
     add(card, trackPreview(sheet));
     add(card, el("p", { class: "muted", text: sheet.detail }));
@@ -466,6 +471,7 @@ function trackPreview(sheet) {
 function stepNodes(host) {
   const sheet = plotSheet(draft.sheetId);
   add(host, el("p", { class: "muted", text: "Plot nodes are your game's own content — the things a random prompt reaches into. Write a few now; you can add more at any time, and empty slots are an invitation to invent." }));
+  add(host, el("p", { class: "wz-optional", text: "Optional — you can press Start playing with these empty. Just type into a box; the numbers beside each one are the die faces that pick it." }));
 
   if (!sheet.nodeSlots) {
     add(host, el("div", { class: "card" },
@@ -527,7 +533,7 @@ function stepNodes(host) {
       onclick: () => { list.length = 0; recount(); render(); },
     }, "Clear list");
     for (let i = 0; i < shown; i++) {
-      const input = el("input", { type: "text", placeholder: "Add new, choose, or reroll" });
+      const input = el("input", { type: "text", placeholder: "Type one, or leave it empty" });
       input.value = list[i] || "";
       // ✕ empties one slot; shown only while there is something in it.
       const clear = el("button", {
@@ -607,7 +613,9 @@ function finish() {
   if (d.startingPoint) {
     store.addJournal({ kind: "prep", title: "Starting point", detail: d.startingPoint, scopeId: scope.id });
   }
-  toast("Ready. Open a scene when you are.");
+  // Said as the card says it: with no starting point written, that is the one
+  // thing left (comprehension test — the pop-up contradicted the card).
+  toast(d.startingPoint ? "Ready. Open a scene when you are." : "Ready — one thing left: write where the story opens.");
   if (onDone) { const f = onDone; onDone = null; f(); }
   else go("play", "track");
 }

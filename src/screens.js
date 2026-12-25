@@ -130,7 +130,7 @@ function renderHome(host) {
     el("span", { class: "cite", text: game.universe || "" })
   ));
   add(cur, inlineRow("Plot sheet", sheet ? sheet.name : "—"));
-  add(cur, inlineRow("Scope", scope.name));
+  add(cur, inlineRow("Storyline", scope.name));
   // Long values stack; short values sit inline (§6.5).
   if (scope.mission) add(cur, defRow("Mission", scope.mission));
   if (scope.startingPoint) add(cur, defRow("Starting point", scope.startingPoint));

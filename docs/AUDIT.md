@@ -2367,3 +2367,68 @@ name in the roll block.
 **F-131 · The orange dots were never explained.** Each dot says what is waiting — to assistive tech
 as the button's description (its name unchanged) and on hover — and while one shows, a line under
 the decks says *An orange dot means something is waiting there: a scene is open.*
+
+## Understand test 1 (2026-12-25) — four beginners who have never played; the owner chose "Fix everything"
+
+Fifteen findings from `docs/understand-report.html`, worst first, each fixed as the report
+suggested. No rule, roll, table, odds or book text changed; every added sentence is the app's own.
+
+**F-132 · The orange "It mattered" was pressed before the beat was played.** *Fix:* both
+judgements are plain buttons of equal weight (`.judge-btn`); the guided probe now treats the
+judgement as the player's call, the one place the app deliberately offers no orange.
+
+**F-133 · The Forge's Keep it → sat below six results, out of sight.** *Fix:* a line and
+Keep it → at the top of every result card, the foot's copy kept.
+
+**F-134 · After the storyline ended, closing a scene offered "Open the next scene".** *Fix:*
+with the storyline finished the dialog offers Write how it ended (until written), Start the next
+storyline, Read the story; the track card folds Advance and Step back under Track options and
+drops its duplicate Start another plot sheet.
+
+**F-135 · End this scope did not offer the ending.** *Fix:* "The storyline is finished" leads
+with Write how it ended until one is written.
+
+**F-136 · "Say two sentences" had no box.** *Fix:* the narrate step says "out loud or in your
+head; nothing to type" and carries Write it down.
+
+**F-137 · After an answer nobody knew which buttons were required.** *Fix:* "Take this as true
+and play on — the buttons below are optional." under oracle and SUM answers; the beat chips'
+heading says (optional).
+
+**F-138 · SUM leads ("The GMe…", "An area that…") looked cut off.** *Fix:* labelled "Every
+answer on this table follows: …" — display only; `data-sum.js` untouched.
+
+**F-139 · The beat card's list line ("Rolled 10 → empty slot 5") read as an error.** *Fix:*
+"Entry 5 of this list is empty. Write one, pick one you have, or roll again."; the dice named
+(the first picked the prompt, the second the entry); Leave it to destiny explained in a line.
+
+**F-140 · The Help sheet had no visible Close.** *Fix:* a Close button while it is raised.
+
+**F-141 · Prep's pop-up said "Open a scene" while the card said write the starting point.**
+*Fix:* with no starting point it says "Ready — one thing left: write where the story opens."
+
+**F-142 · Two answers with no reason why.** *Fix:* "You ticked I have a bias, so it rolled
+twice. Tap the answer that fits your story better…"
+
+**F-143 · Prep screens.** *Fix:* step 1 reads "Name your game"; the chosen sheet says "✓ Chosen
+— good for a first game" at its top; node boxes read "Type one, or leave it empty" under a line
+saying they are optional and what the numbers are.
+
+**F-144 · A crossed box's red ✕ read as an error.** *Fix:* a key under the road once a box is
+crossed (`TRACK_KEY`); the ✕ kept.
+
+**F-145 · Journal.** *Fix:* the ending shown first as "How it ended"; a beat judged with its
+slot empty rewrites its line to "Node: none chosen" (`store.markBeat`).
+
+**F-146 · Words.** *Fix:* "storyline" on the controls a player presses (This storyline, End
+this storyline, Reopen this storyline, Home's Storyline row); Weak/Strong yes and no carry a
+line of the app's own (`ANSWER_NOTES`); GMe was already tappable on the intervention card.
+
+**Retried before release.** Two fresh beginners read the changed screens: 1 stuck (the hurried
+reader would still press It mattered first), fixed by heading step 3 *After you have played it
+out:*; two more fresh beginners then both played it out first — 0 stuck. Left for the owner,
+from the marker: the Ask room's reminder pulls readers back to the scene; *Go to the plot
+sheet* read as a different place from the Table; *So far* and folded runs show kinds, not what
+the beats said; mixed small-caps labels read as typos; the ✕ key's "fill in on their own when
+you judge" sits beside Help's "the app never crosses one for you"; the guide's "for someone who
+owns the three books" felt excluding.

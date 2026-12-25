@@ -10,7 +10,7 @@ import { sectionNav, render, go } from "./router.js";
 import { Settings } from "./settings.js";
 import { openRule } from "./screens.js";
 import { DESCRIPTIVE, STORY, QUANTIFIERS } from "../data-pum-oracles.js";
-import { NO_TASK_RESOLUTION, ORACLE_HINTS } from "../data-guidance.js";
+import { NO_TASK_RESOLUTION, ORACLE_HINTS, ANSWER_NOTES, PLAY_ON } from "../data-guidance.js";
 import { setOpenBeat, keepCard } from "./sheet.js";
 import { registerClearer } from "./viewstate.js";
 import { coachStrip, tableBack } from "./coach.js";
@@ -271,7 +271,7 @@ function renderLast() {
       kind: "Yes or No · bias",
       question: result.question,
       answer: "Two answers — you pick",
-      second: "PUM's bias rule hands the choice to you, not to the machine.",
+      second: "You ticked I have a bias, so it rolled twice. Tap the answer that fits your story better — PUM's bias rule leaves the choice to you, not the machine.",
       dice: result.dice,
       extra: chips,
       actions: rerollActions(result),
@@ -284,6 +284,7 @@ function renderLast() {
   if (result.kind === "yesno") {
     kind = `Yes or No · ${result.register}`;
     answer = result.chosen ? result.chosen.answer : result.options[0].answer;
+    second = ANSWER_NOTES[answer] || null;
   } else if (result.kind === "granular") {
     kind = `Granular · ${result.register} · ${result.band}`;
     answer = result.answer;
@@ -306,6 +307,7 @@ function renderLast() {
     kind, answer, second,
     question: result.question,
     dice: result.dice,
+    playOn: PLAY_ON,
     actions: rerollActions(result),
   }));
   add(wrap, beatTriggerCard(result));
@@ -326,7 +328,7 @@ function beatTriggerCard(result) {
   // Under the answer, as a slip tucked beneath the seal rather than a card of its own.
   const card = el("div", { class: "card beat-call" });
   add(card, el("div", { class: "card-head" },
-    el("h3", { text: "Does this call for a beat?" }),
+    el("h3", { text: "Does this call for a beat? (optional)" }),
     el("span", { class: "cite", text: "PUM p.28" })
   ));
   add(card, el("p", { class: "muted", text: `You were answered "${answered}". The cheat sheet turns two kinds of answer straight into a plot beat — if that is the question you asked.` }));

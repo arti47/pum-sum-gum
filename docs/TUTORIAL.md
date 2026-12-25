@@ -151,7 +151,7 @@ A story ends when the plot track fills — and the last third of the track is wh
 
 And a scope can end before the track fills. If the real question has been answered and the remaining boxes are just more incident, say so and end it — the app records that you ended it rather than pretending the track resolved. Sandbox and Improvised sheets have no track at all, so this is the only way they ever finish.
 
-`Table → Track options → End this scope`
+`Table → Track options → End this storyline`
 
 *PUM p.7*
 
@@ -182,7 +182,7 @@ Three books, three jobs. Confusing them is the commonest way to get stuck, so it
 - SUM — Scene Unfolding Machine. A supplement. Once PUM says a beat happens, SUM tells you what the scene offers, how the fight goes, and how the people in it behave.
 - GUM — Game Unfolding Machine. Prep. Worlds, factions, objects, a nemesis, characters as concepts. Use it before you play, and when a blank field stops you mid-play.
 
-Every screen keeps its teaching out of the way: a single folded Help on this screen line at its foot, which the ? in the header also opens, holds its What this does note and, on the Table, How the track and beats fit.
+Every screen keeps its teaching out of the way: a single folded Help on this screen line at its foot, which the ? in the header also opens as a sheet (Close help puts it away), holds its What this does note and, on the Table, How the track and beats fit.
 
 In play the question is narrower — PUM or SUM? — and the Table answers it with its three big buttons: Ask (PUM · a question — one question you cannot answer yourself), Beat (PUM · the plot — what happens next, when you are stuck or drifting) and Scene (SUM · this scene — how it starts, what is here, how it plays out and ends). PUM moves the story; SUM fills in the scene you are in. A beat decides that a fight breaks out — SUM decides how it goes. Ask and Scene open screens of their own, each with ← Back to the Table and its book named beside it; Beat opens Call a plot beat over the Table. Press and hold any of the three to read its rule. Setup → Home folds the same answer in writing under The machines — which do I need?, with a fifth row, Open the Forge, while GUM is on; the Forge's own title line reads GUM · invent and prepare.
 
@@ -215,7 +215,7 @@ This step asks two things about it, and they are not the same thing. The NAME is
 - Mission — a pitch for the situation you start in, and the PCs' initial goals.
 - Starting point — where this opens and what is introduced there. Optional now; the Home screen keeps asking until it is written.
 
-> **Why.** No story in mind? Suggest a starting situation, at the top of this step, rolls GUM's plot seed — a hook, a motivation, a mission, a first lead, a caveat and the opposition — and writes each line where it belongs: the mission line alone into Mission; the hook and the first lead into Starting point; motivation, caveat and opposition into Game notes, folded at the foot of the step, which become the plot sheet's Game notes under This scope. The fields it filled are marked, the dice are shown, and nothing you already typed is replaced. Roll it again and the new lines are added after the old.
+> **Why.** No story in mind? Suggest a starting situation, at the top of this step, rolls GUM's plot seed — a hook, a motivation, a mission, a first lead, a caveat and the opposition — and writes each line where it belongs: the mission line alone into Mission; the hook and the first lead into Starting point; motivation, caveat and opposition into Game notes, folded at the foot of the step, which become the plot sheet's Game notes under This storyline. The fields it filled are marked, the dice are shown, and nothing you already typed is replaced. Roll it again and the new lines are added after the old.
 
 Step 3 · Protagonists. Your PCs are your eyes and ears. You are in full control of their thoughts, voice and actions — PUM never rolls for them, ever. At least one is required. The name is yours; the notes field beside it is where a rolled GUM archetype lands, because a concept does not belong in a name box.
 
@@ -240,7 +240,7 @@ This is the screen you will spend most of your time on. Top to bottom:
 - The persistent plot header, above everything, on every in-play screen: the scope's name, the section you are in, and the crossed/total count. This is the honest answer to 'how close is this to over?' and it is why it never scrolls away.
 - What now — the coach: where you are and the one next thing, with Show me the steps folding the book's own loop (PUM p.5) beneath it. The steps start open until your first beat is confirmed, then fold.
 - The plot track card — the track itself and what the current section is for, then Call a plot beat right under it: the two beat controls, When to call which (the p.28 cheat sheet, folded) and the last beat you rolled. A beat you roll opens in the same place. Track options folds the track's occasional permissions beneath.
-- This scope — a fold holding your mission, starting point and game notes. Context you re-read occasionally, not every beat.
+- This storyline — a fold holding your mission, starting point and game notes. Context you re-read occasionally, not every beat.
 
 The pinned bar at the foot carries your one next move — always the same move the coach card names, so the screen never suggests two different things. Before the first scene it is Open a scene; once a scene is open and has not had its beat yet, it is Random prompt with Proposal beside it, because PUM p.10 says one beat per scene is the easiest way in; once the beat is judged it is Back to the scene; at the end it is Write how it ended. You can always call a beat yourself from the track card. Pressing only the orange button takes a new player from an empty app, through prep and scene after scene, to a written ending — the app checks that it does.
 
@@ -347,7 +347,7 @@ If a beat repeats the last one, the card flags it and offers a re-roll. Flagged,
 
 Calling a beat authorises you to cross a box. It does not oblige you to. Play the answer out in the fiction first — for minutes, not seconds — and cross a box only if the outcome turned out to matter to the bigger picture.
 
-The beat card says this in its own three numbered steps — 1 Read it, 2 Play it out, 3 Did it change where the story is going? — with the two answers under the third, so the card reads in the order you play it. Under the track, one line says what a box is: each box is one beat that mattered; cross them all and this storyline ends. How the track and beats fit, folded beside it, draws the whole loop as five stations: Play → Call a beat → Play it out → Judge it → The end.
+The beat card says this in its own three numbered steps — 1 Read it, 2 Play it out, 3 After you have played it out: did it change where the story is going? — with the two answers under the third, so the card reads in the order you play it. Under the track, one line says what a box is: each box is one beat that mattered; cross them all and this storyline ends. How the track and beats fit, folded beside it, draws the whole loop as five stations: Play → Call a beat → Play it out → Judge it → The end.
 
 *PUM p.7*
 
@@ -358,11 +358,11 @@ The beat card says this in its own three numbered steps — 1 Read it, 2 Play it
 
 > **Why.** This is the single rule most likely to be skipped by someone used to progress clocks that tick automatically. The track is a compass against endless wandering, not a clock. If every beat crossed a box, the length of your story would be decided by how often you happened to roll, not by what happened.
 
-The track card also carries three permissions the book grants and the app therefore makes controls, not sentences. You use them now and then rather than every beat, so they sit under Track options, folded beneath the track — except on a sheet with no track, where End this scope stands in plain view because it is the only way the scope can finish:
+The track card also carries three permissions the book grants and the app therefore makes controls, not sentences. You use them now and then rather than every beat, so they sit under Track options, folded beneath the track — except on a sheet with no track, where End this storyline stands in plain view because it is the only way the scope can finish:
 
 - Advance without a beat — when an event was exceptionally impactful. The journal records that it was voluntary.
 - Step back — undo a crossing.
-- End this scope — a scope ends when you say it ends. On Sandbox and Improvised, which have no track, this is the only way one can ever finish. Reversible; nothing is deleted.
+- End this storyline — a scope ends when you say it ends. On Sandbox and Improvised, which have no track, this is the only way one can ever finish. Reversible; nothing is deleted.
 
 Tap any box to mark a timed plot beat: an event you know is coming — a siege, a horde, an awakening. When play reaches that box it fires once, and counts as a random prompt. You still do not know the circumstances, so it can still surprise you.
 
@@ -670,7 +670,7 @@ The cast does the heavy lifting on this sheet. Four depths on the lodger, rolled
 
 Session breaks. Story → Journal → Session break marks where you stopped. Neither book defines a session procedure, so nothing is reset, nothing is rolled, and the app does not invent a ritual for it. It is a bookmark, and on a sheet with no track it is the only chronological landmark you get.
 
-Ending it. Eleven sessions in, the lodger's story is told. There is no box to fill, so: Table → Track options → End this scope. The app asks you to confirm, records it in the journal, and offers to start another plot sheet. Reopen is one tap if you were wrong.
+Ending it. Eleven sessions in, the lodger's story is told. There is no box to fill, so: Table → Track options → End this storyline. The app asks you to confirm, records it in the journal, and offers to start another plot sheet. Reopen is one tap if you were wrong.
 
 > **Watch out.** On Sandbox and Improvised this control is the only way a scope can ever finish. Without it those two sheets would be the only ones you could never complete — which is why it is a control and not a sentence.
 
@@ -761,18 +761,18 @@ Functions this scenario used: Customized sheet · pre-drawn track, sections adde
 - Under the track, until the first box is crossed: Each box is one beat that mattered — cross all N and this storyline ends; and, in the help, How the track and beats fit, a fold of five stations.
 - On a node result: Add new · Choose · Reroll · Leave it to destiny · Name it and roll, on an unnamed list · Make up a new one · Pick from your cast (N), on a list this sheet does not print — the count is how many are in the cast.
 - Track: any box opens Box N — Mark a timed beat / Edit the timed beat / Clear the mark / Close.
-- Track options → Advance without a beat · Step back · End this scope; Reopen this scope once it has ended.
+- Track options → Advance without a beat · Step back · End this storyline; Reopen this storyline once it has ended.
 - Customize (Customized sheet only) → Add a section · + box · Remove · Edit the prompt column → Save the column / Reset to the standard column · Done.
 - Add track section dialog: Section name, Boxes, Add.
-- This scope fold → Add game notes / Edit game notes · Edit name, mission and starting point · Edit the game (its name, universe, tone and inspiration). Nothing prep wrote is fixed.
+- This storyline fold → Add game notes / Edit game notes · Edit name, mission and starting point · Edit the game (its name, universe, tone and inspiration). Nothing prep wrote is fixed.
 - A blank starting point is the coach's next step: Write the starting point.
-- Dialogs that can fire on confirming: A timed plot beat fires (Play it) · The scope has resolved (Write how it ended / Start another plot sheet / Stay here) · The scope is finished.
+- Dialogs that can fire on confirming: A timed plot beat fires (Play it) · The storyline has resolved (Write how it ended / Start another plot sheet / Stay here) · The storyline is finished.
 
 ### Scene
 
 - ← Back to the Table, with SUM · this scene beside it.
 - This scene — a stepper (Open · Intervene · Close) above one card that is the scene: No scene open, with Roll a scene opener · Open it myself; or The scene, with what opened it, its Interventions (N), and While you play — six numbered moves in the order you reach for them: narrate (no button), then Ask an oracle · Call a plot beat · Roll a SUM table · Roll an intervention check · Roll a scene closure, each beside the moment it is for. On the card, the Rule of Bias as one row: Neutral / Favourable / Trouble. While a scene runs the floating button is Call this scene's beat (with Close) until the scene has had its beat, then Close the scene (with Intervention).
-- Scene closed dialog — Open the next scene · Back to the plot sheet · Write it down · Undo.
+- Scene closed dialog — Open the next scene · Back to the plot sheet · Write it down · Undo. Once the storyline is finished it offers Write how it ended (until it is written) · Start the next storyline · Read the story · Stay here.
 - Roll a table — Exploring · Fighting · Discovering · Meeting someone; the same Rule of Bias row; each table a row with its die and Roll, its result beneath, and the whole table readable in a fold; the first pinned as the primary.
 - Meeting someone — the twelve character tables grouped by depth, and Go to the cast →.
 - Every result card: Keep in hand · Re-roll · Dismiss.
@@ -894,7 +894,7 @@ Each of these opens over the screen, traps focus, closes on Escape, and returns 
 - Game notes — “Notes for this plot sheet”.
 - Timed plot beat — “What is waiting at this box?”; Box N carries Mark / Edit / Clear the mark.
 - Add a track section — Section name and Boxes. Customize this sheet holds it, alongside Your prompt column.
-- Advance without a beat · A timed plot beat fires · The scope has resolved · The scope is finished — the four dialogs the track can raise.
+- Advance without a beat · A timed plot beat fires · The storyline has resolved · The storyline is finished — the four dialogs the track can raise.
 - Add a new plot node · Name your list (“What is this list of?”) · Rename this list · Invoke this node.
 - Note this beat / Note this answer (“How did you read it?”) / Note — the three note dialogs.
 - Add a protagonist (the wizard's inline form uses “Add protagonist”, then “Add another protagonist”; a typed name is also added when you press Next) · Protagonist · Remove this protagonist? (its notes field is labelled “A line about them (optional)”) · Add a character / Add a location · Rename · Add to plot nodes, which offers “Back to the cast” when the sheet prints no such list.

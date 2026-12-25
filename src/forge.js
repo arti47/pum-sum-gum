@@ -295,6 +295,12 @@ function renderLast() {
   const parts = result.kind === "gum-set" ? result.parts : [result];
 
   const extra = el("div");
+  // Where a result goes, said before the results: Keep it → sat under all six
+  // lines, below the screen's edge, and both beginners read the seed as having
+  // nowhere to go (comprehension test, 2026-12-25).
+  add(extra, el("div", { class: "keep-top" },
+    el("p", { class: "muted", text: "Keep a line to send it into your game — a plot node, the cast, the mission, the journal." }),
+    el("button", { class: "btn small", onclick: () => keepDialog(parts, label) }, "Keep it →")));
   if (parts.length > 1) {
     for (const p of parts) {
       add(extra, el("div", { class: "entry" },
@@ -317,7 +323,7 @@ function renderLast() {
     answer: parts.length === 1 ? parts[0].answer : `${parts.length} results — read them together`,
     second: parts.length === 1 ? parts[0].table.blurb : null,
     dice: result.dice,
-    extra: parts.length > 1 ? extra : null,
+    extra,
     actions: [
       {
         label: "Re-roll", primary: true,

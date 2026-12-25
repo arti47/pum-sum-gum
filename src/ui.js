@@ -365,7 +365,7 @@ let lastCardSig = "";
 
 // `variant` gives the result its object: a seal pressed into an oracle answer,
 // an index card for a beat, a torn slip for a SUM roll. Only the frame changes.
-export function resultCard({ kind, answer, second, question = "", dice = [], strip = null, actions = [], extra = null, variant = null, onKeep = null, bot = null, note = "" }) {
+export function resultCard({ kind, answer, second, question = "", dice = [], strip = null, actions = [], extra = null, variant = null, onKeep = null, bot = null, note = "", playOn = "" }) {
   // A card on the table can be kept in the hand: its first action, and the
   // upward swipe.
   if (onKeep) actions = [{ label: "Keep in hand", onClick: onKeep }, ...actions];
@@ -395,6 +395,8 @@ export function resultCard({ kind, answer, second, question = "", dice = [], str
   if (question) add(body, el("div", { class: "result-q", text: "\u201c" + question + "\u201d" }));
   add(body, el("div", { class: "result-answer", text: answer }));
   if (second) add(body, el("div", { class: "result-second" }, second));
+  // What to do with the answer, said once under it (the caller's words).
+  if (playOn) add(body, el("p", { class: "result-playon", text: playOn }));
   if (extra) add(body, extra);
   // Your own note, shown where you wrote it: a note saved out of sight reads as lost.
   if (note) add(body, el("p", { class: "result-note" }, el("span", { class: "result-note-k", text: "Your note" }), " " + note));

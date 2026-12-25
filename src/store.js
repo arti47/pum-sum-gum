@@ -523,8 +523,12 @@ export function markBeat(beat) {
     const n = beat && beat.node;
     const g = activeGame();
     const e = g && beat && beat.journalId && g.journal.find((x) => x.id === beat.journalId);
-    if (!e || !n || n.empty || n.unavailable || !n.text) return;
-    const line = `Node: ${n.text}`;
+    if (!e || !n || n.unavailable) return;
+    // A beat judged with its slot still empty had no node — say so, rather
+    // than leave "add, choose, or reroll" in the record as if something was
+    // left undone (comprehension test, 2026-12-25).
+    if ((n.empty || !n.text) && beat.open !== false) return;
+    const line = n.empty || !n.text ? "Node: none chosen" : `Node: ${n.text}`;
     const parts = String(e.detail || "").split(" · ");
     const at = parts.findIndex((p) => p.startsWith("Node slot empty") || p.startsWith("Node: "));
     if (at >= 0) parts[at] = line;

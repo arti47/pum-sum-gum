@@ -114,6 +114,12 @@ module.exports = {
       truth: "The scene is over; the closing line says how it ends. Everything is already saved in the journal. Next: Open the next scene, or Write it down to add your own words." },
     { name: "Scene · roll a table", async open(u) { await toScene(u, "Roll a table"); await click(u, "#screen button", "Trouble"); await u.dice([[20, 6], [20, 15]]); await rolled(u, () => click(u, "[data-bot=next-move]")); await show(u); },
       truth: "Pick what is going on (exploring, fighting, discovering, meeting someone), then roll one of its tables for a detail to fit into the scene. Optional: only when you want an idea." },
+    { name: "Scene · the last one ends", storage: true, async open(u) { await start(u, (s) => { finished(s); s.games[0].scopes[0].openScene = { id: "sc-last", openedAt: Date.now() - 20 * 60000, opener: "A quiet morning at the gate", interventions: [] }; }); await toScene(u, "This scene"); await u.dice([[20, 14]]); await click(u, "#action-bar button, #screen button", "Close the scene"); await u.wait(500); },
+      ask: "The storyline was already finished. What now?",
+      truth: "This scene is closed and the storyline it belonged to is already finished, so no more scenes are due in it. Read the story back, or start the next storyline." },
+    { name: "Ending a storyline by hand", async open(u) { await tab(u, "Table"); await click(u, "#screen summary", "Track options"); await click(u, "#screen button", "End this storyline"); await click(u, ".modal button", "End the storyline"); await u.wait(400); },
+      ask: "What do you do now?",
+      truth: "You declared the storyline finished. Write how it ended in your own words first; then start a new plot sheet for what comes next, or stay." },
     // ---- the timed beat, the full track, the ending
     { name: "A timed beat fires", async open(u) { await start(u, beforeMark); await beatCard(u, "Random prompt", [[10, 3], [20, 3]]); await click(u, "#screen button, .modal button", "It mattered"); await u.wait(400); },
       truth: "You had marked this step on the road for an event; you reached it, so that event happens now. Press Play it and work it into the story." },

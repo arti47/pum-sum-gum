@@ -570,6 +570,21 @@ const journeys = [];
   journeys.push(`hand: kept ${kept ? "yes" : "NOT OFFERED"}, read ${opened ? "yes" : "NOT SHOWN"}, put back ${back ? "yes" : "NOT OFFERED"}`);
 }
 
+// 6h. A scene closed in a storyline that is already over: the dialog offers the
+// ending and the next storyline, never another scene (comprehension test).
+{
+  const over = JSON.parse(JSON.stringify(MID));
+  const sc = over.games[0].scopes.find((x) => x.id === over.games[0].activeScopeId) || over.games[0].scopes[0];
+  sc.closedAt = Date.now();
+  if (!sc.openScene) sc.openScene = { id: "sc-over", openedAt: Date.now() - 600000, opener: "", interventions: [] };
+  await seed(over, "scene", "arc");
+  const closed = await tapText(/^close the scene$/, "#action-bar button, #screen button");
+  await page.waitForTimeout(120);
+  const offered = await page.evaluate(() => [...document.querySelectorAll(".modal button")].map((b) => b.textContent.trim()));
+  journeys.push(`last scene closed: ${closed ? "yes" : "NOT OFFERED"}; offers ${offered.includes("Start the next storyline") ? "the next storyline" : "NO NEXT STORYLINE"}`);
+  await page.evaluate(() => { for (const b of document.querySelectorAll(".modal-back")) b.remove(); });
+}
+
 // 6b. The oracle result card's own follow-ups, named rather than hoped for:
 // re-roll writes a LINKED journal entry, and "Enrich it" rolls only the second
 // die into the same entry. Both are controls on a card that exists only after a
