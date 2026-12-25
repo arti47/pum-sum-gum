@@ -35,12 +35,13 @@
     "bots:health": "play-bots health",
     "bots:rules": "play-bots rules",
     "bots:ui": "play-bots ui",
-    "bots:trends": "play-bots trends"
+    "bots:trends": "play-bots trends",
+    "bots:understand": "play-bots understand"
   },
   "dependencies": {
     "playwright-core": "^1.62.1"
   },
   "devDependencies": {
-    "play-bots": "github:arti47/play-bots#v1.7.0"
+    "play-bots": "github:arti47/play-bots#v1.8.0"
   }
 }

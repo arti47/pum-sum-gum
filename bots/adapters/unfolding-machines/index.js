@@ -108,6 +108,7 @@ module.exports = {
   rulebook: require("./rulebook"),
   ui: require("./ui"),
   ux: require("./ux"),
+  understand: require("./understand"),
   health: { budgets: { loadMs: 6000, bytes: 6_000_000, requests: 150 }, update: { sw: "service-worker.js" } },
   explore: { avoid: [/erase everything/i, /delete the current game/i, /clear the journal/i, /^import/i, /^delete$/i], text: ["", "  ", "x".repeat(400), "<b>bold</b>", "Ünïcödé ✦"] },
 
